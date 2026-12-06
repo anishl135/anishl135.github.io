@@ -12,15 +12,14 @@ const replayLog = byId("replay-log");
 const playButton = byId("replay-play");
 const stepButton = byId("replay-next");
 const resetButton = byId("replay-reset");
-const copyButton = byId("copy-command");
+const copyButton = byId("copy-prompt");
 
 const replay = [
-  "Loaded GRCh38 VCF with 2 published COG8 alleles.",
-  "VEP annotated both alleles successfully.",
-  "HPO reader accepted 8 observed and 32 excluded findings.",
-  "Cell-type mapper finished 1,240 term × cell-type tests.",
-  "Rank 1: splice donor (5.5). Rank 2: frameshift (4.0).",
-  "Evidence ledger and report checksums verified.",
+  ["Variant annotation", "VEP annotated both GRCh38 alleles."],
+  ["HPO reader and gene–phenotype matcher", "Accepted 8 observed and 32 excluded findings. Checked inheritance consistency."],
+  ["Cell-type mapper and variant weighter", "Tested 1,240 phenotype–cell-type pairs. Neither allele gained cell-type points."],
+  ["Rare-variant ranker", "Returned the ranked report and checked the evidence ledger."],
+  ["Assistant summary", "COG8 splice donor ranks first (5.5), then the frameshift (4.0). Gene constraint was missing for both. The deletion also lacked a usable frequency."],
 ];
 let current = 0;
 let replayPosition = 0;
@@ -83,7 +82,10 @@ function resetReplay() {
 function advanceReplay() {
   if (replayPosition >= replay.length) return;
   const line = document.createElement("li");
-  line.textContent = replay[replayPosition];
+  const [skill, result] = replay[replayPosition];
+  const label = document.createElement("strong");
+  label.textContent = skill;
+  line.append(label, " · ", result);
   replayLog.append(line);
   replayPosition += 1;
   if (replayPosition === replay.length) {
@@ -117,20 +119,20 @@ async function toggleFullscreen() {
   }
 }
 
-async function copyCommand() {
-  const command = byId("demo-command");
+async function copyPrompt() {
+  const prompt = byId("ai-prompt");
   try {
-    await navigator.clipboard.writeText(command.textContent);
+    await navigator.clipboard.writeText(prompt.textContent.trim());
     copyButton.textContent = "Copied";
   } catch {
     const selection = window.getSelection();
     const range = document.createRange();
-    range.selectNodeContents(command);
+    range.selectNodeContents(prompt);
     selection.removeAllRanges();
     selection.addRange(range);
     copyButton.textContent = "Selected · Ctrl/Cmd+C";
   }
-  setTimeout(() => { copyButton.textContent = "Copy command"; }, 2000);
+  setTimeout(() => { copyButton.textContent = "Copy prompt"; }, 2000);
 }
 
 previous.addEventListener("click", () => goTo(current - 1));
@@ -142,7 +144,7 @@ byId("fullscreen").addEventListener("click", toggleFullscreen);
 playButton.addEventListener("click", toggleReplay);
 stepButton.addEventListener("click", () => { pauseReplay(); advanceReplay(); });
 resetButton.addEventListener("click", resetReplay);
-copyButton.addEventListener("click", copyCommand);
+copyButton.addEventListener("click", copyPrompt);
 window.addEventListener("hashchange", showHash);
 document.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest("input, select, textarea, [contenteditable]")) return;

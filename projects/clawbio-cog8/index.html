@@ -44,7 +44,7 @@
 </section>
 
 <section class="slide" id="workflow" data-short="Workflow" data-time="2:00–3:15" aria-labelledby="workflow-title">
-  <h2 id="workflow-title">One runner connects the steps</h2>
+  <h2 id="workflow-title">What ClawBio runs behind the chat</h2>
   <p class="lead">The pipeline starts with variant calls. ClawBio calls Ensembl VEP itself.</p>
   <ol class="workflow">
     <li><span>01</span><h3>Annotate</h3><p>Ensembl VEP attaches gene, consequence and transcript HGVS to each allele.</p></li>
@@ -57,19 +57,28 @@
   <template class="notes"><p>Follow the arrows. The original VCF goes into the one command. VEP is a service the runner calls, rather than an annotation step the presenter has to perform manually. It sends the sites and alleles to Ensembl. The VEP fix submits deletions in VCF format and matches returned records by allele. The downstream bridge turns the allele rows into the candidate schema.</p><p>On the phenotype side, validate the HPO terms first. Gene–disease matching checks the consistency of the inheritance evidence. The Human Protein Atlas gives us gene expression across cell types. The final output includes a score ledger so each contribution can be inspected.</p></template>
 </section>
 
-<section class="slide" id="demo" data-short="Demo" data-time="3:15–5:10" aria-labelledby="demo-title">
-  <h2 id="demo-title">From command to report</h2>
+<section class="slide" id="demo" data-short="AI demo" data-time="3:15–5:10" aria-labelledby="demo-title">
+  <h2 id="demo-title">Ask the AI to use ClawBio</h2>
   <div class="demo-grid">
-    <article class="terminal" aria-label="Animated walkthrough of the saved run">
-      <div class="terminal-head"><span class="terminal-dots" aria-hidden="true">● ● ●</span> Saved run walkthrough</div>
-      <pre id="demo-command">bash scripts/run_vcf_case.sh cog8.grch38.vcf cog8.hpo.txt \
-  --inheritance cog8.inheritance.csv --output ./cog8-demo</pre>
-      <ol class="terminal-log" id="replay-log" aria-live="polite"></ol>
-      <div class="replay-actions"><button type="button" id="replay-play">▶ Play replay</button><button type="button" id="replay-next">Step</button><button type="button" id="replay-reset">Reset</button><button type="button" id="copy-command">Copy command</button></div>
+    <article class="demo-chat" aria-label="Example AI conversation with a replay of the verified COG8 run">
+      <div class="demo-prompt">
+        <h3>You</h3>
+        <p id="ai-prompt">Here are the candidate variants and HPO terms for this case. Use the ClawBio skills to annotate and rank the variants. Give me the report, explain each score, and flag missing evidence.</p>
+        <ul class="attachments" aria-label="Example attachments">
+          <li><a href="assets/cog8.grch38.vcf" download>Variants · GRCh38 VCF</a></li>
+          <li><a href="assets/cog8.hpo.txt" download>Phenotypes · HPO</a></li>
+          <li><a href="assets/cog8.inheritance.csv" download>Inheritance · CSV</a></li>
+        </ul>
+      </div>
+      <div class="demo-response">
+        <h3>Assistant <span>Illustrated workflow · saved COG8 results</span></h3>
+        <ol class="skill-trace" id="replay-log" aria-live="polite"></ol>
+        <div class="replay-actions"><button type="button" id="replay-play">▶ Play replay</button><button type="button" id="replay-next">Step</button><button type="button" id="replay-reset">Reset</button><button type="button" id="copy-prompt">Copy prompt</button></div>
+      </div>
     </article>
-    <div class="demo-aside"><h3>Open the actual output</h3><p>The animation summarizes the verified COG8 run. The saved report is available offline.</p><a class="button primary" target="_blank" rel="noopener" href="assets/report.html">Open ranked report ↗</a><a href="assets/evidence_ledger.csv" download>Download the ledger ↓</a><a href="https://github.com/anishl135/clawbio-rare-variant-ranking#run-the-full-workflow">Live setup on GitHub ↗</a></div>
+    <div class="demo-aside"><h3>Outputs you can inspect</h3><p>The AI conversation shows how someone would ask for the workflow. These files come from the verified ClawBio run.</p><a class="button primary" target="_blank" rel="noopener" href="assets/report.html">Open ranked report ↗</a><a href="assets/evidence_ledger.csv" download>Download the evidence ledger ↓</a><a href="assets/celltypes_per_phenotype.csv" download>Download cell-type associations ↓</a><a href="https://github.com/anishl135/clawbio-rare-variant-ranking#run-the-full-workflow">Workflow setup on GitHub ↗</a></div>
   </div>
-  <template class="notes"><p><strong>Live option</strong> · Have the cloned main checkout, uv environment, HPO/HPA references, and three input files ready in the terminal. Use a fresh output directory. Run the command, then open ranked/report.html. VEP requires internet.</p><p><strong>Offline option</strong> · Click Play replay or advance using Step while you speak. Describe the animation as a summary of the completed run. Open the actual report, point to both variant rows, then expand “evidence” on the frameshift row to show a missing field.</p><p>Hold the report for roughly 30 seconds so the audience can read it. Return to the deck and compare the annotations with the publication.</p></template>
+  <template class="notes"><p>Read the request out loud. The researcher supplies a candidate VCF, a phenotype list, and optional published inheritance information. In an AI environment with the ClawBio skills and runner configured, the assistant can select the workflow, run the tools, and summarize their outputs.</p><p>Click Play replay or use Step to walk through skill selection. This slide illustrates the conversation using our completed COG8 run. The live pipeline uses Ensembl VEP and requires internet. Open the saved report, then expand “evidence” on the frameshift row to show which fields were missing.</p></template>
 </section>
 
 <section class="slide" id="results" data-short="Results" data-time="5:10–6:25" aria-labelledby="results-title">
