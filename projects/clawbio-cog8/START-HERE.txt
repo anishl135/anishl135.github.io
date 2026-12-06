@@ -34,5 +34,5 @@ NINDS via Wikimedia Commons (public domain, illustrative image)
 https://commons.wikimedia.org/wiki/File:Differentiation_Neural_Progenitors.jpg
 
 Architecture roadmap
-The original diagram appears in the backup slides. The tested stages and
+The original diagram follows the title slide. The tested stages and
 planned extensions are listed next to the figure.
