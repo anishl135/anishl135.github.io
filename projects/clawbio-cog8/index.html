@@ -41,17 +41,17 @@
 </section>
 
 <section class="slide" id="workflow" data-short="Workflow" data-time="1:20–2:15" aria-labelledby="workflow-title">
-  <h2 id="workflow-title">What ClawBio runs behind the chat</h2>
-  <p class="lead">The pipeline starts with variant calls. ClawBio calls Ensembl VEP itself.</p>
+  <h2 id="workflow-title">ClawBio’s evidence checks</h2>
+  <p class="lead">From variant annotation to phenotype fit, cell-type context, and an auditable rank.</p>
   <ol class="workflow">
-    <li><span>01</span><h3>Annotate</h3><p>Ensembl VEP attaches gene, consequence and transcript HGVS to each allele.</p></li>
-    <li><span>02</span><h3>Bridge</h3><p>Convert annotations to candidates and attach supplied inheritance.</p></li>
-    <li><span>03</span><h3>Interpret HPO</h3><p>Validate terms, match gene–disease phenotypes, and map observed terms to cell types.</p></li>
-    <li><span>04</span><h3>Rank and check</h3><p>Compare baseline and cell-type ranks, then verify score totals and report checksums.</p></li>
+    <li><span>01</span><h3>Variant evidence</h3><p>VEP returns the gene, consequence, transcript HGVS, and available ClinVar labels, dbSNP IDs, and gnomAD frequency.</p></li>
+    <li><span>02</span><h3>Phenotype &amp; inheritance</h3><p>Validate HPO terms, check gene–disease phenotype fit, and compare supplied inheritance with the known disease model.</p></li>
+    <li><span>03</span><h3>Cell-type context</h3><p>Test phenotype-linked cell-type enrichment using Human Protein Atlas expression, then weight gene specificity.</p></li>
+    <li><span>04</span><h3>Rank &amp; audit</h3><p>Compare baseline and cell-type ranks. The ledger shows how each score was built and flags missing evidence.</p></li>
   </ol>
-  <div class="callout"><strong>Annotation gate</strong><span>The runner stops before ranking if a parsed allele lacks a successful VEP annotation.</span></div>
-  <p class="source"><a href="https://github.com/anishl135/clawbio-rare-variant-ranking/blob/main/docs/rare-variant-workflow.md">Runner and input contracts</a><a href="#roadmap">← View the proposed architecture</a></p>
-  <template class="notes"><p>Follow the arrows. The original VCF goes into the one command. VEP is a service the runner calls, rather than an annotation step the presenter has to perform manually. It sends the sites and alleles to Ensembl. The VEP fix submits deletions in VCF format and matches returned records by allele. The downstream bridge turns the allele rows into the candidate schema.</p><p>On the phenotype side, validate the HPO terms first. Gene–disease matching checks the consistency of the inheritance evidence. The Human Protein Atlas gives us gene expression across cell types. The final output includes a score ledger so each contribution can be inspected.</p></template>
+  <div class="callout"><strong>COG8 cross-check</strong><span>Both allele annotations matched the published case. ClinVar labels are displayed separately from the ranking score.</span></div>
+  <p class="source"><a href="https://github.com/anishl135/clawbio-rare-variant-ranking/blob/main/docs/rare-variant-workflow.md">Runner and input contracts</a><a href="https://pubmed.ncbi.nlm.nih.gov/17331980/">Published COG8 case</a><a href="#roadmap">← View the proposed architecture</a></p>
+  <template class="notes"><p>VEP is the annotation service the runner calls. Its response carries different kinds of evidence, including ClinVar labels, dbSNP identifiers, and any available gnomAD frequency. The bridge converts the allele rows into candidate records and attaches the supplied inheritance CSV. The runner stops if a parsed allele fails annotation.</p><p>The HPO skills check phenotype fit and whether the supplied inheritance agrees with the known disease model. The expression analysis uses the Human Protein Atlas and adds zero points for both COG8 alleles in this run. The report flags missing evidence, including the deletion’s gnomAD frequency. We compared the two transcript annotations with the original paper as a separate check. Neither read-level support nor phasing was established by this run.</p></template>
 </section>
 
 <section class="slide" id="inputs" data-short="Inputs" data-time="2:15–3:15" aria-labelledby="inputs-title">
