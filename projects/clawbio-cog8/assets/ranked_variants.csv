@@ -1,0 +1,3 @@
+celltype_rank,baseline_rank,delta_rank,variant_id,gene_symbol,chrom,pos,ref,alt,consequence,inheritance,points_R,points_C,points_G,points_I,points_T,total_baseline,total_celltype,status_T,evidence,missing_blocks,clinvar_display_only
+1,1,0,chr16:69334520:C:T,COG8,chr16,69334520,C,T,splice_donor_variant,compound_het,1.5,2.0,0.0,2.0,0.0,5.5,5.5,OK,SUFFICIENT,G,pathogenic
+2,2,0,chr16:69330989:GAA:G,COG8,chr16,69330989,GAA,G,frameshift_variant,compound_het,0.0,2.0,0.0,2.0,0.0,4.0,4.0,OK,SUFFICIENT,R;G,likely_pathogenic

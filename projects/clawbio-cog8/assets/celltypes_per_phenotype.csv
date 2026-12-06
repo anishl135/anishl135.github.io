@@ -1,0 +1,166 @@
+hpo_id,hpo_label,cell_type,cl_id,atlas,n_genes_in_set,fold_enrichment,p_value,q_value,method,excluded_genes,status
+HP:0001249,Intellectual disability,brain inhibitory neurons,UNMAPPED,rna_single_cell_type.tsv,2056,1.531,9.672e-31,2.998e-28,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,brain excitatory neurons,UNMAPPED,rna_single_cell_type.tsv,2056,1.521,5.107e-29,7.557e-27,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,retinal amacrine cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.509,1.006e-24,9.598e-23,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,other brain neurons,UNMAPPED,rna_single_cell_type.tsv,2056,1.487,1.03e-21,7.511e-20,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,bergmann glia,UNMAPPED,rna_single_cell_type.tsv,2056,1.47,2.074e-18,9.523e-17,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,adrenal medulla cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.589,5.77e-16,2.168e-14,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,astrocytes,UNMAPPED,rna_single_cell_type.tsv,2056,1.394,5.915e-14,2.037e-12,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,thyrotrophs,UNMAPPED,rna_single_cell_type.tsv,2056,1.242,3.973e-11,1.146e-09,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,retinal ganglion cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.333,1.496e-10,3.947e-09,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,oligodendrocyte progenitor cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.327,4.172e-09,9.405e-08,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,lactotrophs,UNMAPPED,rna_single_cell_type.tsv,2056,1.269,1.234e-08,2.469e-07,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,megakaryocyte progenitors,UNMAPPED,rna_single_cell_type.tsv,2056,1.23,1.679e-08,3.204e-07,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,pituitary stem cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.254,4.251e-08,7.81e-07,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,renal connecting tubule cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.237,6.077e-08,1.077e-06,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,oligodendrocytes,UNMAPPED,rna_single_cell_type.tsv,2056,1.348,8.234e-08,1.418e-06,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,corticotrophs,UNMAPPED,rna_single_cell_type.tsv,2056,1.261,4.277e-07,6.978e-06,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,distal convoluted tubule cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.253,1.512e-06,2.232e-05,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,loop of henle epithelial cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.226,2.112e-06,3.045e-05,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,renal collecting duct principal cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.207,1.27e-05,0.0001693,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,retinal bipolar cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.285,2.09e-05,0.0002671,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,somatotrophs,UNMAPPED,rna_single_cell_type.tsv,2056,1.194,2.283e-05,0.000286,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,pituicytes/fscs,UNMAPPED,rna_single_cell_type.tsv,2056,1.205,2.407e-05,0.0002926,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,endometrial stromal cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.131,5.074e-05,0.0005936,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,choroid plexus epithelial cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.22,7.379e-05,0.0008371,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,basal prostatic cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.097,0.0002283,0.002441,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,myosatellite cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.186,0.000535,0.005482,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,gonadotrophs,UNMAPPED,rna_single_cell_type.tsv,2056,1.185,0.0006062,0.006161,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,retinal horizontal cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.217,0.0006744,0.006763,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,rod photoreceptor cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.265,0.0006763,0.006763,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,respiratory ionocytes,UNMAPPED,rna_single_cell_type.tsv,2056,1.153,0.0007869,0.007683,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,erythrocyte progenitors,UNMAPPED,rna_single_cell_type.tsv,2056,1.173,0.0008229,0.007972,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,papillary tip epithelial cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.138,0.0008833,0.008491,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,megakaryocyte-erythroid progenitors,UNMAPPED,rna_single_cell_type.tsv,2056,1.114,0.001324,0.01225,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,renal collecting duct intercalated cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.163,0.001364,0.01253,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,proximal tubule cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.206,0.00193,0.01685,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,monocyte progenitors,UNMAPPED,rna_single_cell_type.tsv,2056,1.143,0.002322,0.01999,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,ependymal cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.163,0.002644,0.02211,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,leydig cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.13,0.002714,0.02243,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001249,Intellectual disability,adrenal cortex cells,UNMAPPED,rna_single_cell_type.tsv,2056,1.189,0.003367,0.02729,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,brain inhibitory neurons,UNMAPPED,rna_single_cell_type.tsv,2066,1.548,1.362e-32,5.629e-30,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,brain excitatory neurons,UNMAPPED,rna_single_cell_type.tsv,2066,1.496,2.181e-26,2.705e-24,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,retinal amacrine cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.464,4.383e-21,3.019e-19,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,other brain neurons,UNMAPPED,rna_single_cell_type.tsv,2066,1.479,5.531e-21,3.61e-19,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,astrocytes,UNMAPPED,rna_single_cell_type.tsv,2066,1.466,7.126e-19,3.534e-17,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,corticotrophs,UNMAPPED,rna_single_cell_type.tsv,2066,1.368,1.45e-12,4.611e-11,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,bergmann glia,UNMAPPED,rna_single_cell_type.tsv,2066,1.365,8.16e-12,2.53e-10,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,distal convoluted tubule cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.349,3.864e-11,1.141e-09,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,retinal ganglion cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.324,4.692e-10,1.187e-08,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,adrenal medulla cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.448,4.879e-10,1.21e-08,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,thyrotrophs,UNMAPPED,rna_single_cell_type.tsv,2066,1.212,4.542e-09,1.006e-07,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,oligodendrocytes,UNMAPPED,rna_single_cell_type.tsv,2066,1.378,5.185e-09,1.109e-07,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,lactotrophs,UNMAPPED,rna_single_cell_type.tsv,2066,1.253,6.424e-08,1.122e-06,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,oligodendrocyte progenitor cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.292,1.271e-07,2.129e-06,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,renal connecting tubule cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.208,1.532e-06,2.236e-05,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,loop of henle epithelial cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.22,3.141e-06,4.376e-05,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,megakaryocyte progenitors,UNMAPPED,rna_single_cell_type.tsv,2066,1.171,1.96e-05,0.0002558,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,retinal bipolar cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.284,2.028e-05,0.0002619,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,renal collecting duct principal cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.2,2.339e-05,0.00029,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,somatotrophs,UNMAPPED,rna_single_cell_type.tsv,2066,1.179,7.426e-05,0.0008371,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,choroid plexus epithelial cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.213,0.0001141,0.001263,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,adrenal cortex cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.216,0.0007561,0.0075,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,retinal pigment epithelial cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.264,0.0007846,0.007683,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,rod photoreceptor cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.245,0.001376,0.01255,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,microglia,UNMAPPED,rna_single_cell_type.tsv,2066,1.194,0.001487,0.01336,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,gonadotrophs,UNMAPPED,rna_single_cell_type.tsv,2066,1.157,0.002558,0.02158,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,retinal horizontal cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.174,0.004625,0.03653,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001250,Seizure,papillary tip epithelial cells,UNMAPPED,rna_single_cell_type.tsv,2066,1.111,0.006136,0.04668,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,brain excitatory neurons,UNMAPPED,rna_single_cell_type.tsv,1921,1.504,1.733e-25,1.79e-23,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,brain inhibitory neurons,UNMAPPED,rna_single_cell_type.tsv,1921,1.483,3.319e-24,2.744e-22,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,other brain neurons,UNMAPPED,rna_single_cell_type.tsv,1921,1.524,2.121e-23,1.644e-21,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,adrenal medulla cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.677,3.611e-20,2.132e-18,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,myosatellite cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.475,2.656e-17,1.136e-15,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,retinal amacrine cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.415,1.257e-16,5.028e-15,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,astrocytes,UNMAPPED,rna_single_cell_type.tsv,1921,1.423,4.96e-15,1.809e-13,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,thymic myoid cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.571,4.735e-11,1.334e-09,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,myonuclei,UNMAPPED,rna_single_cell_type.tsv,1921,1.485,3.043e-10,7.862e-09,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,bergmann glia,UNMAPPED,rna_single_cell_type.tsv,1921,1.339,6.637e-10,1.614e-08,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,retinal ganglion cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.319,1.924e-09,4.502e-08,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,thyrotrophs,UNMAPPED,rna_single_cell_type.tsv,1921,1.201,4.939e-08,8.876e-07,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,oligodendrocyte progenitor cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.305,1.018e-07,1.729e-06,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,megakaryocyte progenitors,UNMAPPED,rna_single_cell_type.tsv,1921,1.203,7.366e-07,1.142e-05,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,oligodendrocytes,UNMAPPED,rna_single_cell_type.tsv,1921,1.317,1.316e-06,1.966e-05,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,pituitary stem cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.203,1.191e-05,0.0001623,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,retinal bipolar cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.291,1.709e-05,0.0002254,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,schwann cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.222,2.155e-05,0.0002727,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,corticotrophs,UNMAPPED,rna_single_cell_type.tsv,1921,1.221,2.377e-05,0.0002918,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,lactotrophs,UNMAPPED,rna_single_cell_type.tsv,1921,1.193,4.423e-05,0.0005224,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,pituicytes/fscs,UNMAPPED,rna_single_cell_type.tsv,1921,1.199,5.38e-05,0.0006235,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,choroid plexus epithelial cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.224,8.377e-05,0.0009359,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,somatotrophs,UNMAPPED,rna_single_cell_type.tsv,1921,1.168,0.000194,0.002129,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,renal connecting tubule cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.16,0.0002268,0.002441,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,cardiomyocytes,UNMAPPED,rna_single_cell_type.tsv,1921,1.245,0.001019,0.009646,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,gonadotrophs,UNMAPPED,rna_single_cell_type.tsv,1921,1.175,0.001145,0.01068,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,proximal tubule cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.218,0.001411,0.01277,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,papillary tip epithelial cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.131,0.001857,0.01657,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,renal collecting duct intercalated cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.16,0.001909,0.01685,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,loop of henle epithelial cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.143,0.002358,0.02017,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,erythrocyte progenitors,UNMAPPED,rna_single_cell_type.tsv,1921,1.155,0.002528,0.02147,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,megakaryocyte-erythroid progenitors,UNMAPPED,rna_single_cell_type.tsv,1921,1.108,0.002656,0.02211,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,distal convoluted tubule cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.143,0.005052,0.03965,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,respiratory ionocytes,UNMAPPED,rna_single_cell_type.tsv,1921,1.124,0.005525,0.04229,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001252,Hypotonia,rod photoreceptor cells,UNMAPPED,rna_single_cell_type.tsv,1921,1.216,0.005514,0.04229,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,brain excitatory neurons,UNMAPPED,rna_single_cell_type.tsv,2043,1.523,1.119e-29,2.776e-27,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,brain inhibitory neurons,UNMAPPED,rna_single_cell_type.tsv,2043,1.511,5.485e-29,7.557e-27,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,other brain neurons,UNMAPPED,rna_single_cell_type.tsv,2043,1.515,1.252e-24,1.109e-22,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,megakaryocyte progenitors,UNMAPPED,rna_single_cell_type.tsv,2043,1.364,1.693e-19,9.125e-18,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,retinal amacrine cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.404,7.345e-17,3.036e-15,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,astrocytes,UNMAPPED,rna_single_cell_type.tsv,2043,1.425,3.707e-16,1.436e-14,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,bergmann glia,UNMAPPED,rna_single_cell_type.tsv,2043,1.393,1.599e-13,5.217e-12,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,megakaryocyte-erythroid progenitors,UNMAPPED,rna_single_cell_type.tsv,2043,1.213,3.342e-09,7.675e-08,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,thyrotrophs,UNMAPPED,rna_single_cell_type.tsv,2043,1.204,1.042e-08,2.119e-07,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,oligodendrocyte progenitor cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.314,1.298e-08,2.554e-07,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,lactotrophs,UNMAPPED,rna_single_cell_type.tsv,2043,1.262,1.53e-08,2.964e-07,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,retinal ganglion cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.276,3.208e-08,6.027e-07,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,erythrocyte progenitors,UNMAPPED,rna_single_cell_type.tsv,2043,1.286,4.283e-08,7.81e-07,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,oligodendrocytes,UNMAPPED,rna_single_cell_type.tsv,2043,1.33,2.422e-07,4.004e-06,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,renal connecting tubule cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.215,4.825e-07,7.675e-06,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,choroid plexus epithelial cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.272,1.076e-06,1.647e-05,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,renal collecting duct principal cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.229,1.166e-06,1.762e-05,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,loop of henle epithelial cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.223,2.344e-06,3.303e-05,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,adrenal medulla cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.314,4.687e-06,6.457e-05,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,corticotrophs,UNMAPPED,rna_single_cell_type.tsv,2043,1.221,1.221e-05,0.0001645,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,distal convoluted tubule cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.217,2.688e-05,0.0003236,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,somatotrophs,UNMAPPED,rna_single_cell_type.tsv,2043,1.18,4.33e-05,0.0005163,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,papillary tip epithelial cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.15,0.0002043,0.002222,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,monocyte progenitors,UNMAPPED,rna_single_cell_type.tsv,2043,1.171,0.0002575,0.002729,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,retinal bipolar cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.231,0.0003281,0.003447,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,megakaryocytes,UNMAPPED,rna_single_cell_type.tsv,2043,1.186,0.00193,0.01685,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,rod photoreceptor cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.233,0.002259,0.01959,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,retinal horizontal cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.18,0.00335,0.02729,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,pituitary stem cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.123,0.004093,0.03275,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,gonadotrophs,UNMAPPED,rna_single_cell_type.tsv,2043,1.146,0.004362,0.03467,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001263,Global developmental delay,renal collecting duct intercalated cells,UNMAPPED,rna_single_cell_type.tsv,2043,1.137,0.005369,0.04187,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,brain excitatory neurons,UNMAPPED,rna_single_cell_type.tsv,385,2.686,5.227e-52,6.482e-49,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,brain inhibitory neurons,UNMAPPED,rna_single_cell_type.tsv,385,2.573,4.308e-46,2.671e-43,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,retinal amacrine cells,UNMAPPED,rna_single_cell_type.tsv,385,2.352,2.156e-29,3.82e-27,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,adrenal medulla cells,UNMAPPED,rna_single_cell_type.tsv,385,2.619,1.008e-20,6.248e-19,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,other brain neurons,UNMAPPED,rna_single_cell_type.tsv,385,2.092,1.411e-19,7.952e-18,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,retinal ganglion cells,UNMAPPED,rna_single_cell_type.tsv,385,2.081,1.544e-18,7.366e-17,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,astrocytes,UNMAPPED,rna_single_cell_type.tsv,385,2.091,7.497e-18,3.32e-16,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,retinal bipolar cells,UNMAPPED,rna_single_cell_type.tsv,385,2.22,1.51e-13,5.06e-12,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,lactotrophs,UNMAPPED,rna_single_cell_type.tsv,385,1.752,7.734e-11,2.131e-09,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,oligodendrocyte progenitor cells,UNMAPPED,rna_single_cell_type.tsv,385,1.787,4.829e-09,1.05e-07,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,thyrotrophs,UNMAPPED,rna_single_cell_type.tsv,385,1.509,8.636e-09,1.785e-07,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,retinal horizontal cells,UNMAPPED,rna_single_cell_type.tsv,385,1.798,5.671e-07,8.901e-06,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,bergmann glia,UNMAPPED,rna_single_cell_type.tsv,385,1.506,5.717e-05,0.0006564,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,corticotrophs,UNMAPPED,rna_single_cell_type.tsv,385,1.43,0.0004211,0.004388,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,oligodendrocytes,UNMAPPED,rna_single_cell_type.tsv,385,1.496,0.0009955,0.009495,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0001336,Myoclonus,somatotrophs,UNMAPPED,rna_single_cell_type.tsv,385,1.295,0.005478,0.04229,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0002421,Poor head control,brain excitatory neurons,UNMAPPED,rna_single_cell_type.tsv,250,2.54,1.501e-29,3.101e-27,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0002421,Poor head control,brain inhibitory neurons,UNMAPPED,rna_single_cell_type.tsv,250,2.435,2.926e-26,3.299e-24,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0002421,Poor head control,retinal amacrine cells,UNMAPPED,rna_single_cell_type.tsv,250,2.293,2.355e-19,1.217e-17,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0002421,Poor head control,retinal ganglion cells,UNMAPPED,rna_single_cell_type.tsv,250,2.113,3.828e-14,1.356e-12,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0002421,Poor head control,other brain neurons,UNMAPPED,rna_single_cell_type.tsv,250,1.976,1.232e-11,3.727e-10,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0002421,Poor head control,retinal bipolar cells,UNMAPPED,rna_single_cell_type.tsv,250,2.272,1.273e-10,3.432e-09,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0002421,Poor head control,astrocytes,UNMAPPED,rna_single_cell_type.tsv,250,1.924,1.033e-09,2.464e-08,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0002421,Poor head control,schwann cells,UNMAPPED,rna_single_cell_type.tsv,250,1.868,8.503e-09,1.785e-07,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0002421,Poor head control,myonuclei,UNMAPPED,rna_single_cell_type.tsv,250,2.102,4.828e-07,7.675e-06,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0002421,Poor head control,cardiomyocytes,UNMAPPED,rna_single_cell_type.tsv,250,2.049,2.252e-06,3.21e-05,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0002421,Poor head control,adrenal medulla cells,UNMAPPED,rna_single_cell_type.tsv,250,1.667,0.0005274,0.00545,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0002421,Poor head control,oligodendrocytes,UNMAPPED,rna_single_cell_type.tsv,250,1.607,0.001052,0.009883,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0002421,Poor head control,oligodendrocyte progenitor cells,UNMAPPED,rna_single_cell_type.tsv,250,1.465,0.002746,0.02255,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0002421,Poor head control,bergmann glia,UNMAPPED,rna_single_cell_type.tsv,250,1.428,0.003971,0.03197,"B_normal_approx(stratified,FPC)",,SIGNIFICANT
+HP:0007267,Chronic axonal neuropathy,,,rna_single_cell_type.tsv,7,,,,,,NO_CELL_TYPE_FOUND
+HP:0012301,Type II transferrin isoform profile,,,rna_single_cell_type.tsv,16,,,,,,NO_CELL_TYPE_FOUND

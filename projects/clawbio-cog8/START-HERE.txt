@@ -1,0 +1,37 @@
+ClawBio Doha Hackathon — COG8 presentation
+
+1. Extract the entire ZIP into one folder.
+2. Open index.html in a desktop browser. The deck, pictures, replay, report,
+   and data downloads work offline. Source links require internet.
+3. Use Left/Right to navigate, N for presenter notes, and F for full screen.
+   Notes include a timed run of show through 10:00. The benchmark is a backup.
+4. On the Demo slide, use Play replay, or Step to advance at your own pace.
+   Open ranked report opens the saved ClawBio output in another tab.
+5. For a live run, follow the setup in the public repository and copy the
+   bundled VCF, HPO list, and inheritance CSV to the cloned repo. Internet to
+   Ensembl VEP is required. Choose a new output directory for each run.
+
+Repository
+https://github.com/anishl135/clawbio-rare-variant-ranking
+
+Demo data
+The bundled VCF is a reconstruction of the two published GRCh38 alleles.
+The phenotype list is from Phenopacket Store version 0.1.27. The inheritance
+CSV uses the published case interpretation. The HTML report and CSV outputs
+were copied from the verified run of the integration commit ecaa109c.
+The replay summarizes that run and is separate from the live command.
+
+Literature and image credits
+Kranz et al. (2007), PMID 17331980
+https://pubmed.ncbi.nlm.nih.gov/17331980/
+Phenopacket Store 0.1.27
+https://github.com/monarch-initiative/phenopacket-store/releases/tag/0.1.27
+DNA Double Helix, NHGRI illustration via Wikimedia Commons (public domain)
+https://commons.wikimedia.org/wiki/File:DNA_Double_Helix.png
+Differentiation Neural Progenitors, Carol N. Ibe and Eugene O. Major,
+NINDS via Wikimedia Commons (public domain, illustrative image)
+https://commons.wikimedia.org/wiki/File:Differentiation_Neural_Progenitors.jpg
+
+Architecture roadmap
+The original diagram appears in the backup slides. The tested stages and
+planned extensions are listed next to the figure.

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ClawBio Doha · From variant calls to an evidence trail</title>
+<link rel="stylesheet" href="deck.css">
+<script src="deck.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#cover"><span class="brand-mark" aria-hidden="true">↳</span> ClawBio <span class="subbrand">Doha Hackathon</span></a>
+  <div class="top-actions"><button id="notes-button" aria-controls="speaker" aria-expanded="false">Notes <kbd>N</kbd></button><button id="fullscreen">Full screen <kbd>F</kbd></button></div>
+</header>
+<main id="deck">
+<section class="slide cover" id="cover" data-short="Opening" data-time="0:00–0:50" aria-labelledby="cover-title">
+  <div class="cover-grid">
+    <div><p class="eyebrow">RARE-VARIANT PRIORITIZATION</p>
+    <h1 id="cover-title">From variant calls<br>to an evidence trail</h1>
+    <p class="lead">A published COG8 case, replayed from GRCh38 VCF and phenotypes to a ranked ClawBio report.</p>
+    <div class="pathline"><span>VCF + HPO</span><span aria-hidden="true">→</span><span>VEP + ClawBio</span><span aria-hidden="true">→</span><span>Evidence ledger</span></div></div>
+    <figure class="cover-art"><img src="assets/dna.png" alt="DNA double helix illustration"><figcaption><a href="https://commons.wikimedia.org/wiki/File:DNA_Double_Helix.png">DNA illustration · NHGRI / Wikimedia Commons</a></figcaption></figure>
+  </div>
+  <template class="notes"><p>When there are several plausible rare variants, a ranked list is only useful if we can explain the order. We built a workflow that keeps the evidence visible from the inputs to the final score. Today we’ll replay two alleles from a published COG8 case. By the end, you’ll see both the ranking and the evidence that was missing.</p><p><strong>Transition</strong> · Start with what arrived at the pipeline.</p></template>
+</section>
+
+<section class="slide" id="inputs" data-short="Inputs" data-time="0:50–2:00" aria-labelledby="inputs-title">
+  <h2 id="inputs-title">Three files went into the run</h2>
+  <p class="lead">Two published COG8 sites, curated phenotypes, and inheritance from the case report.</p>
+  <div class="inputs-grid">
+    <article class="panel"><h3>GRCh38 sites-only VCF</h3>
+      <table class="mono sites"><thead><tr><th>Chr</th><th>Position</th><th>REF → ALT</th></tr></thead><tbody><tr><td>16</td><td>69334520</td><td>C → T</td></tr><tr><td>16</td><td>69330989</td><td>GAA → G</td></tr></tbody></table>
+      <a href="assets/cog8.grch38.vcf" download>Download VCF ↓</a>
+    </article>
+    <article class="panel"><h3>HPO phenotype list</h3><p class="stat">8 <small>observed</small> <span>·</span> 32 <small>excluded</small></p>
+      <p><code>HP:0001250</code> · Seizure<br><code>HP:0001252</code> · Hypotonia</p>
+      <a href="assets/cog8.hpo.txt" download>Download HPO list ↓</a>
+    </article>
+    <article class="panel"><h3>Inheritance CSV</h3><p class="mono highlight">compound_het</p><p>Supplied for both alleles from the published case.</p><a href="assets/cog8.inheritance.csv" download>Download inheritance CSV ↓</a></article>
+  </div>
+  <p class="source"><a href="https://pubmed.ncbi.nlm.nih.gov/17331980/">Kranz et al., 2007 · PMID 17331980</a> <a href="https://github.com/monarch-initiative/phenopacket-store/releases/tag/0.1.27">Phenopacket Store 0.1.27</a></p>
+  <template class="notes"><p>Point to the SNV and deletion in the VCF. The VCF is a reconstruction of two already published sites on GRCh38. It contains genomic alleles rather than transcript HGVS names. The HPO list preserves the Phenopacket Store’s recorded observed and excluded status. The reader accepts all 40 records and only the eight observed phenotypic abnormalities enter cell-type enrichment.</p><p>Show the inheritance CSV briefly. Compound heterozygosity comes from the published case and was supplied to the runner. There are no aligned reads or parental genotypes in these demo files.</p></template>
+</section>
+
+<section class="slide" id="workflow" data-short="Workflow" data-time="2:00–3:15" aria-labelledby="workflow-title">
+  <h2 id="workflow-title">One runner connects the steps</h2>
+  <p class="lead">The pipeline starts with variant calls. ClawBio calls Ensembl VEP itself.</p>
+  <ol class="workflow">
+    <li><span>01</span><h3>Annotate</h3><p>Ensembl VEP attaches gene, consequence and transcript HGVS to each allele.</p></li>
+    <li><span>02</span><h3>Bridge</h3><p>Convert annotations to candidates and attach supplied inheritance.</p></li>
+    <li><span>03</span><h3>Interpret HPO</h3><p>Validate terms, match gene–disease phenotypes, and map observed terms to cell types.</p></li>
+    <li><span>04</span><h3>Rank and check</h3><p>Compare baseline and cell-type ranks, then verify score totals and report checksums.</p></li>
+  </ol>
+  <div class="callout"><strong>Annotation gate</strong><span>The runner stops before ranking if a parsed allele lacks a successful VEP annotation.</span></div>
+  <p class="source"><a href="https://github.com/anishl135/clawbio-rare-variant-ranking/blob/main/docs/rare-variant-workflow.md">Runner and input contracts</a><a href="#roadmap">View the proposed architecture →</a></p>
+  <template class="notes"><p>Follow the arrows. The original VCF goes into the one command. VEP is a service the runner calls, rather than an annotation step the presenter has to perform manually. It sends the sites and alleles to Ensembl. The VEP fix submits deletions in VCF format and matches returned records by allele. The downstream bridge turns the allele rows into the candidate schema.</p><p>On the phenotype side, validate the HPO terms first. Gene–disease matching checks the consistency of the inheritance evidence. The Human Protein Atlas gives us gene expression across cell types. The final output includes a score ledger so each contribution can be inspected.</p></template>
+</section>
+
+<section class="slide" id="demo" data-short="Demo" data-time="3:15–5:10" aria-labelledby="demo-title">
+  <h2 id="demo-title">From command to report</h2>
+  <div class="demo-grid">
+    <article class="terminal" aria-label="Animated walkthrough of the saved run">
+      <div class="terminal-head"><span class="terminal-dots" aria-hidden="true">● ● ●</span> Saved run walkthrough</div>
+      <pre id="demo-command">bash scripts/run_vcf_case.sh cog8.grch38.vcf cog8.hpo.txt \
+  --inheritance cog8.inheritance.csv --output ./cog8-demo</pre>
+      <ol class="terminal-log" id="replay-log" aria-live="polite"></ol>
+      <div class="replay-actions"><button type="button" id="replay-play">▶ Play replay</button><button type="button" id="replay-next">Step</button><button type="button" id="replay-reset">Reset</button><button type="button" id="copy-command">Copy command</button></div>
+    </article>
+    <div class="demo-aside"><h3>Open the actual output</h3><p>The animation summarizes the verified COG8 run. The saved report is available offline.</p><a class="button primary" target="_blank" rel="noopener" href="assets/report.html">Open ranked report ↗</a><a href="assets/evidence_ledger.csv" download>Download the ledger ↓</a><a href="https://github.com/anishl135/clawbio-rare-variant-ranking#run-the-full-workflow">Live setup on GitHub ↗</a></div>
+  </div>
+  <template class="notes"><p><strong>Live option</strong> · Have the cloned main checkout, uv environment, HPO/HPA references, and three input files ready in the terminal. Use a fresh output directory. Run the command, then open ranked/report.html. VEP requires internet.</p><p><strong>Offline option</strong> · Click Play replay or advance using Step while you speak. Describe the animation as a summary of the completed run. Open the actual report, point to both variant rows, then expand “evidence” on the frameshift row to show a missing field.</p><p>Hold the report for roughly 30 seconds so the audience can read it. Return to the deck and compare the annotations with the publication.</p></template>
+</section>
+
+<section class="slide" id="results" data-short="Results" data-time="5:10–6:25" aria-labelledby="results-title">
+  <h2 id="results-title">Both supplied alleles matched the paper</h2>
+  <p class="lead">The splice-donor variant ranked first. The frameshift ranked second.</p>
+  <div class="table-scroll"><table class="results"><thead><tr><th>Rank</th><th>Published finding</th><th>Ensembl VEP</th><th>Points</th></tr></thead>
+    <tbody><tr><td><b>1</b></td><td><code>IVS3+1G&gt;A</code><br><span>Splice-site change</span></td><td><code>c.1413+1G&gt;A</code><br><span>Splice donor</span></td><td><b>5.5</b></td></tr>
+      <tr><td><b>2</b></td><td>Two-base deletion<br><span>Coding positions 1687–1688</span></td><td><code>c.1687_1688del</code><br><span>Frameshift</span></td><td><b>4.0</b></td></tr></tbody></table></div>
+  <div class="callout"><strong>Cell-type points: 0 for both</strong><span>The baseline and cell-type rankings agreed.</span></div>
+  <p class="source"><a href="https://pubmed.ncbi.nlm.nih.gov/17331980/">Kranz et al., Hum Mol Genet (2007)</a><a href="assets/ranked_variants.csv" download>Verified ranked CSV ↓</a></p>
+  <template class="notes"><p>The left column is from the paper and the right column is the transcript annotation returned by VEP. Highlight that the deletion made it through end to end. Both were already in the candidate set and the paper reported both alleles in the same case. Rank 1 versus rank 2 is the workflow’s ordering for review, while the inheritance evidence applies to the pair.</p><p>This establishes that the pipeline carried the known inputs to the final report. Testing how it ranks among real exome-wide decoys is a separate evaluation.</p></template>
+</section>
+
+<section class="slide" id="ledger" data-short="Evidence ledger" data-time="6:25–7:35" aria-labelledby="ledger-title">
+  <h2 id="ledger-title">Where each point came from</h2>
+  <p class="lead">The ledger distinguishes unavailable evidence from an evaluated zero.</p>
+  <div class="table-scroll"><table class="results ledger"><thead><tr><th>Evidence block</th><th>Splice donor</th><th>Frameshift</th></tr></thead>
+  <tbody><tr><td>Rarity</td><td>+1.5</td><td><span class="missing">Missing</span></td></tr><tr><td>Consequence</td><td>+2.0</td><td>+2.0</td></tr><tr><td>Gene constraint</td><td><span class="missing">Missing</span></td><td><span class="missing">Missing</span></td></tr><tr><td>Inheritance</td><td>+2.0</td><td>+2.0</td></tr><tr><td>Cell-type context</td><td>0.0</td><td>0.0</td></tr><tr><th>Total</th><th>5.5</th><th>4.0</th></tr></tbody></table></div>
+  <p class="source"><a href="assets/evidence_ledger.csv" download>Open ledger CSV ↓</a><a href="assets/report.html" target="_blank" rel="noopener">Open expandable report ↗</a></p>
+  <template class="notes"><p>Point to rarity for the deletion. The run returned no usable gnomAD frequency for that allele, so it gets zero rarity points and a missing status. Gene constraint was also missing for both. Consequence and supplied inheritance each contributed two points. The inheritance came from the published case CSV, even if the generic report labels its inheritance source as trio genotype plus HPO mode of inheritance.</p><p>Cell-type evidence was available and evaluated, with zero points for both. These numbers are scoring rules for prioritization. The ClinVar labels in the report are displayed separately from score calculation.</p></template>
+</section>
+
+<section class="slide" id="cell-types" data-short="Cell types" data-time="7:35–8:30" aria-labelledby="cell-title">
+  <div class="split"><div><h2 id="cell-title">A phenotype signal can leave ranks unchanged</h2><p class="lead">Observed seizure terms linked to neuronal cell types in the atlas.</p>
+  <div class="signal"><span>HP:0001250 · Seizure</span><strong>Brain inhibitory neurons</strong><span>Adjusted q = 5.63 × 10<sup>−30</sup></span></div>
+  <p class="source"><a href="assets/celltypes_per_phenotype.csv" download>Full phenotype–cell-type table ↓</a><a href="https://www.proteinatlas.org/humanproteome/single+cell/single+cell+type">Human Protein Atlas</a></p></div>
+  <figure class="micrograph"><img src="assets/neural-progenitors.jpg" alt="Fluorescence microscopy of differentiating neural progenitor cells"><figcaption>Illustrative microscopy of neural progenitors · <a href="https://commons.wikimedia.org/wiki/File:Differentiation_Neural_Progenitors.jpg">Carol N. Ibe &amp; Eugene O. Major, NINDS</a></figcaption></figure></div>
+  <template class="notes"><p>Distinguish the phenotype mapping from variant scoring. This q-value is an example from the actual mapper output. It measures enrichment for a phenotype gene set in the atlas, with Benjamini–Hochberg adjustment across the run. When the weighter evaluates COG8 expression specificity, it adds zero points. That distinction is precisely why we show both intermediate data and the final score. The image is illustrative and comes from NINDS.</p></template>
+</section>
+
+<section class="slide" id="igv" data-short="IGV" data-time="8:30–9:15" aria-labelledby="igv-title">
+  <h2 id="igv-title">What we can show in IGV</h2>
+  <p class="lead">The VCF locates the calls. Aligned reads are needed to inspect support.</p>
+  <div class="track" aria-label="Schematic of the two variant locations on chromosome 16">
+    <small>GRCh38 / chr16 · Schematic sites-only track</small>
+    <div class="track-line"><div class="pin"><strong>69,330,989</strong><span>GAA → G</span></div><div class="pin"><strong>69,334,520</strong><span>C → T</span></div></div>
+  </div>
+  <div class="two-up"><div><h3>With the bundled VCF</h3><p>Locate both reported alleles on the GRCh38 reference.</p></div><div><h3>With a matching indexed BAM or CRAM</h3><p>Inspect depth, read alignments, and allele support.</p></div></div>
+  <p class="source"><a href="https://igv.org/doc/desktop/UserGuide/tracks/alignments/viewing_alignments_basics/">IGV Desktop · Alignment evidence</a></p>
+  <template class="notes"><p>If you have IGV ready, choose the GRCh38 reference and load the bundled VCF to point to the two loci. The diagram is a schematic and can stand in for the sites-only track. There is no coverage or alignment evidence in this case input. Read support and phasing were outside the demo. Keep the IGV transition short so you can close on the repo and next evaluation.</p></template>
+</section>
+
+<section class="slide closing" id="close" data-short="Close" data-time="9:15–10:00" aria-labelledby="close-title">
+  <h2 id="close-title">Every rank has an evidence trail</h2>
+  <p class="lead">Two published alleles annotated end to end, with missing inputs visible in the ledger.</p>
+  <div class="two-up close-grid"><article class="panel"><h3>Run and review</h3><p><code>main</code> · Runnable snapshot and setup guide<br><code>hackathon/integration</code> · Combined development<br><code>feat/*</code> · Individual skills for review</p><a class="button primary" href="https://github.com/anishl135/clawbio-rare-variant-ranking">Open the GitHub repo ↗</a></article>
+  <article class="panel"><h3>Next evaluation</h3><p>Test on full exome candidate lists and measure when cell-type evidence helps or hurts ranking.</p><a class="button" href="#benchmark">Benchmark backup →</a></article></div>
+  <template class="notes"><p>Close with the accurate takeaway: we replayed two known alleles and both annotations matched the paper. The report traces the rank back to its inputs, scoring rules, and missing fields. The next test is whether the same workflow helps a reviewer find variants in a larger, realistic candidate set. Invite questions and open the benchmark backup if asked about the statistics.</p></template>
+</section>
+
+<section class="slide" id="benchmark" data-short="Benchmark Q&A" data-time="Backup" aria-labelledby="benchmark-title">
+  <p class="eyebrow">Q&amp;A</p><h2 id="benchmark-title">Cell-type context had mixed effects</h2>
+  <p class="lead">Separate pilot · 29 cases with curated phenotypes and simulated variant-level evidence.</p>
+  <div class="table-scroll"><table class="results"><thead><tr><th>Comparison</th><th>Improved</th><th>Worse</th><th>Unchanged</th><th>Wilcoxon p</th></tr></thead><tbody><tr><td>Baseline + cell-type context</td><td>13</td><td>11</td><td>5</td><td>0.775</td></tr><tr><td>Phenotype match + cell-type context</td><td>5</td><td>15</td><td>9</td><td>0.040</td></tr></tbody></table></div>
+  <div class="callout"><strong>Three statistical questions</strong><span>Mapper enrichment and FDR · benchmark paired ranks and top-k bootstrap · rank stability remains future work.</span></div>
+  <p class="source"><a href="https://github.com/anishl135/clawbio-rare-variant-ranking/blob/main/skills/ranker-benchmark/SKILL.md">Benchmark methodology</a></p>
+  <template class="notes"><p>The pilot used curated phenotype cases with synthetic variant evidence. It used 49 seeded decoy genes per case, removed the causal gene from mapper gene sets, and used mid-ranks for exact score ties. The first row compares adding cell types to the baseline. The second measures the incremental effect when phenotype matching is already enabled. Paired Wilcoxon p-values are reported alongside counts. The benchmark also bootstraps top-k differences. The mapper’s seeded null tests enrichment, and the end-to-end ranker uses deterministic points. We have no Monte Carlo rank-stability estimate.</p></template>
+</section>
+<section class="slide" id="roadmap" data-short="Architecture roadmap" data-time="Backup" aria-labelledby="roadmap-title">
+  <h2 id="roadmap-title">Proposed workflow architecture</h2>
+  <div class="roadmap-layout"><figure class="roadmap-figure">
+    <a href="assets/workflow-roadmap.png" target="_blank" rel="noopener"><img src="assets/workflow-roadmap.png" alt="Proposed architecture from trio sequencing and phenotype intake through annotation, Bayesian scoring, and an evidence report. The tested workflow and future extensions are described below."></a>
+    <figcaption>Original hackathon design figure · <a href="assets/workflow-roadmap.png" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
+  </figure>
+  <div class="roadmap-summary">
+    <div><h3>Tested in the COG8 demo</h3><p>GRCh38 VCF input, local HPO parsing, HPA cell-type enrichment with FDR, VEP annotation, deterministic points, and the evidence report.</p></div>
+    <div><h3>Extensions shown in the design</h3><p>Trio FASTQ processing, OLS and published-table routing, GTEx and AlphaGenome integration, Bayesian scoring, and Monte Carlo rank stability.</p></div>
+  </div>
+  </div>
+  <p class="source"><a href="#workflow">← Back to the tested workflow</a><a href="https://github.com/anishl135/clawbio-rare-variant-ranking/blob/main/scripts/run_vcf_case.sh">Runner source</a></p>
+  <template class="notes"><p>The figure records the broader design. The verified run started at the candidate VCF. It used local HPO ontology and annotation files, Human Protein Atlas expression and false discovery rate adjustment. It did not use the figure’s published association-table route, OLS biosample mappings, or a Dirichlet posterior. VEP supplied available annotations. The runner did not execute dedicated SpliceAI, AlphaMissense, GTEx, or AlphaGenome steps. The final rank is a points total with a ledger, rather than a Bayesian posterior or a Monte Carlo rank-stability estimate.</p></template>
+</section>
+</main>
+<aside id="speaker" hidden aria-label="Presenter notes"><div class="speaker-head"><h2>Presenter notes</h2><button type="button" id="close-notes" aria-label="Close presenter notes">×</button></div><p id="timing"></p><div id="speaker-text"></div></aside>
+<footer class="deck-controls">
+  <div class="progress-track" aria-hidden="true"><div id="progress"></div></div>
+  <button id="previous" aria-label="Previous slide">←</button>
+  <label class="slide-picker"><span class="sr-only">Jump to slide</span><select id="slide-picker"></select></label>
+  <span id="counter" aria-live="polite"></span>
+  <button id="next" aria-label="Next slide">→</button>
+</footer>
+</body>
+</html>
