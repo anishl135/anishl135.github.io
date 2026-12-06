@@ -1,0 +1,8 @@
+##fileformat=VCFv4.2
+##FILTER=<ID=PASS,Description="All filters passed">
+##reference=GRCh38
+##source=PhenopacketStore-0.1.27-PMID17331980-published-sites-only
+##contig=<ID=chr16>
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+chr16	69330989	chr16:69330989:GAA:G	GAA	G	.	.	.
+chr16	69334520	chr16:69334520:C:T	C	T	.	.	.

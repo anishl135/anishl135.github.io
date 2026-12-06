@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>ClawBio · Rare Variant Story to Evidence Trail</title>
+<link rel="stylesheet" href="deck.css?v=story1">
+<script src="deck.js?v=story1" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#story"><span class="brand-mark" aria-hidden="true">↳</span> ClawBio <span class="subbrand">Doha Hackathon</span></a>
+  <div class="top-actions"><button id="notes-button" aria-controls="speaker" aria-expanded="false">Notes <kbd>N</kbd></button><button id="fullscreen">Full screen <kbd>F</kbd></button></div>
+</header>
+<main id="deck">
+<section class="slide cover" id="story" data-short="Opening" data-time="0:00–0:45" aria-labelledby="story-title">
+  <div class="cover-grid">
+    <div>
+      <p class="eyebrow">A CLINICAL RARE-DISEASE STORY</p>
+      <h1 id="story-title">Why rare variants stay hidden</h1>
+      <p class="story-lead">A child was diagnosed with a rare variant that made the pancreas shorter and caused diabetes.</p>
+      <div class="story-card">
+        <p>Doctors found nothing through standard diagnosis: most gene-testing companies focus narrowly on introns and standard panels, while checking everything across the genome was <mark class="story-highlight">costlier and time-consuming</mark>.</p>
+      </div>
+      <div class="pathline"><span>DNA sequence</span><span aria-hidden="true">+</span><span>Doctor’s symptoms</span><span aria-hidden="true">→</span><span>Ranked evidence trail</span></div>
+    </div>
+    <figure class="cover-art"><img src="assets/dna.png" alt="DNA double helix illustration"><figcaption><a href="https://commons.wikimedia.org/wiki/File:DNA_Double_Helix.png">DNA illustration · NHGRI / Wikimedia Commons</a></figcaption></figure>
+  </div>
+  <template class="notes"><p>Open with the patient motivation: a child with a shortened pancreas and diabetes went undiagnosed under standard gene panels focused mainly on introns and common coding regions, because exhaustive checking was costlier and time-consuming.</p></template>
+</section>
+
+<section class="slide" id="problem" data-short="Current problem" data-time="0:45–1:30" aria-labelledby="problem-title">
+  <p class="eyebrow">THE BOTTLENECK</p>
+  <h2 id="problem-title">Current diagnosis is fragmented</h2>
+  <p class="lead">Turning raw DNA into a defensible candidate list takes too many disconnected tools.</p>
+  <div class="problem-grid">
+    <article class="panel problem-card">
+      <h3>Why it breaks down today</h3>
+      <ul>
+        <li>Very difficult to convert a <strong>DNA sequence</strong> into a clean variant list and then a <strong>ranked list</strong>.</li>
+        <li>So many separate annotation and scoring tools exist, making consistent ranking hard for clinicians.</li>
+        <li>Exhaustive manual checking across tools is <mark class="story-highlight">costlier and time-consuming</mark>.</li>
+      </ul>
+    </article>
+    <article class="simplify-card">
+      <h3>How ClawBio changes this</h3>
+      <p><strong class="simplify-bold">But ours will simplify this workflow.</strong> It takes the <strong>DNA sequence</strong> and the <strong>doctor’s listed symptoms</strong> directly as input and produces a single, transparent <strong>ranked list</strong> with every piece of evidence traced.</p>
+    </article>
+  </div>
+  <div class="pathline"><span>Input: DNA sequence + Doctor’s symptoms</span><span aria-hidden="true">→</span><span>ClawBio pipeline</span><span aria-hidden="true">→</span><span>Output: Ranked candidate list</span></div>
+  <template class="notes"><p>Contrast the fragmented multi-tool status quo against our single workflow: DNA sequence plus clinician-listed HPO symptoms go in, and a ranked list with an auditable evidence trail comes out.</p></template>
+</section>
+
+<section class="slide" id="roadmap" data-short="Architecture roadmap" data-time="1:30–2:15" aria-labelledby="roadmap-title">
+  <h2 id="roadmap-title">Proposed workflow architecture</h2>
+  <div class="roadmap-layout"><figure class="roadmap-figure">
+    <a href="assets/workflow-roadmap.svg" target="_blank" rel="noopener"><img src="assets/workflow-roadmap.png?v=light2" alt="Proposed light-theme architecture from trio sequencing and phenotype intake through annotation, Bayesian scoring, and an evidence report. The tested workflow and future extensions are described below."></a>
+    <figcaption>Light-theme architecture map · <a href="assets/workflow-roadmap.png?v=light2" target="_blank" rel="noopener">Open full-size PNG ↗</a> · <a href="assets/workflow-roadmap.svg" target="_blank" rel="noopener">Open vector SVG ↗</a></figcaption>
+  </figure>
+  <div class="roadmap-summary">
+    <div><h3>Tested in the COG8 demo</h3><p>GRCh38 VCF input, local HPO parsing, HPA cell-type enrichment with FDR, VEP annotation, deterministic points, and the evidence report.</p></div>
+    <div><h3>Extensions shown in the design</h3><p>Trio FASTQ processing, OLS and published-table routing, GTEx and AlphaGenome integration, Bayesian scoring, and Monte Carlo rank stability.</p></div>
+  </div>
+  </div>
+  <p class="source"><a href="#inputs">See the run inputs →</a><a href="https://github.com/anishl135/clawbio-rare-variant-ranking/blob/main/scripts/run_vcf_case.sh">Runner source</a></p>
+  <template class="notes"><p>Walk through the end-to-end architecture diagram showing how DNA/VCF variants and clinician-confirmed HPO terms converge through annotation, weighting, and source-cited reporting.</p></template>
+</section>
+
+<section class="slide" id="inputs" data-short="Inputs" data-time="2:15–3:15" aria-labelledby="inputs-title">
+  <h2 id="inputs-title">Three files went into the run</h2>
+  <p class="lead">Two published COG8 sites, curated phenotypes, and inheritance from the case report.</p>
+  <div class="inputs-grid">
+    <article class="panel"><h3>GRCh38 sites-only VCF</h3>
+      <table class="mono sites"><thead><tr><th>Chr</th><th>Position</th><th>REF → ALT</th></tr></thead><tbody><tr><td>16</td><td>69334520</td><td>C → T</td></tr><tr><td>16</td><td>69330989</td><td>GAA → G</td></tr></tbody></table>
+      <a href="assets/cog8.grch38.vcf" download>Download VCF ↓</a>
+    </article>
+    <article class="panel"><h3>HPO phenotype list</h3><p class="stat">8 <small>observed</small> <span>·</span> 32 <small>excluded</small></p>
+      <p><code>HP:0001250</code> · Seizure<br><code>HP:0001252</code> · Hypotonia</p>
+      <a href="assets/cog8.hpo.txt" download>Download HPO list ↓</a>
+    </article>
+    <article class="panel"><h3>Inheritance CSV</h3><p class="mono highlight">compound_het</p><p>Supplied for both alleles from the published case.</p><a href="assets/cog8.inheritance.csv" download>Download inheritance CSV ↓</a></article>
+  </div>
+  <p class="source"><a href="https://pubmed.ncbi.nlm.nih.gov/17331980/">Kranz et al., 2007 · PMID 17331980</a> <a href="https://github.com/monarch-initiative/phenopacket-store/releases/tag/0.1.27">Phenopacket Store 0.1.27</a></p>
+  <template class="notes"><p>Point to the SNV and deletion in the VCF, the 40 HPO records (8 observed, 32 excluded), and the compound_het inheritance CSV.</p></template>
+</section>
+
+<section class="slide" id="demo" data-short="AI demo" data-time="3:15–5:10" aria-labelledby="demo-title">
+  <h2 id="demo-title">Ask the AI to use ClawBio</h2>
+  <div class="demo-grid">
+    <article class="demo-chat" aria-label="Example AI conversation with a replay of the verified COG8 run">
+      <div class="demo-prompt">
+        <h3>You</h3>
+        <p id="ai-prompt">Here are the candidate variants and HPO terms for this case. Use the ClawBio skills to annotate and rank the variants. Give me the report, explain each score, and flag missing evidence.</p>
+        <ul class="attachments" aria-label="Example attachments">
+          <li><a href="assets/cog8.grch38.vcf" download>Variants · GRCh38 VCF</a></li>
+          <li><a href="assets/cog8.hpo.txt" download>Phenotypes · HPO</a></li>
+          <li><a href="assets/cog8.inheritance.csv" download>Inheritance · CSV</a></li>
+        </ul>
+      </div>
+      <div class="demo-response">
+        <h3>Assistant <span>Illustrated workflow · saved COG8 results</span></h3>
+        <ol class="skill-trace" id="replay-log" aria-live="polite"></ol>
+        <div class="replay-actions"><button type="button" id="replay-play">▶ Play replay</button><button type="button" id="replay-next">Step</button><button type="button" id="replay-reset">Reset</button><button type="button" id="copy-prompt">Copy prompt</button></div>
+      </div>
+    </article>
+    <div class="demo-aside"><h3>Outputs you can inspect</h3><p>The AI conversation shows how someone would ask for the workflow. These files come from the verified ClawBio run.</p><a class="button primary" target="_blank" rel="noopener" href="assets/report.html">Open ranked report ↗</a><a href="assets/evidence_ledger.csv" download>Download the evidence ledger ↓</a><a href="assets/celltypes_per_phenotype.csv" download>Download cell-type associations ↓</a><a href="https://github.com/anishl135/clawbio-rare-variant-ranking#run-the-full-workflow">Workflow setup on GitHub ↗</a></div>
+  </div>
+  <template class="notes"><p>Click Play replay or Step to walk through how ClawBio orchestrates VEP annotation, HPO matching, cell-type mapping, and variant ranking.</p></template>
+</section>
+
+<section class="slide" id="results" data-short="Results" data-time="5:10–6:25" aria-labelledby="results-title">
+  <h2 id="results-title">Both supplied alleles matched the paper</h2>
+  <p class="lead">The splice-donor variant ranked first. The frameshift ranked second.</p>
+  <div class="table-scroll"><table class="results"><thead><tr><th>Rank</th><th>Published finding</th><th>Ensembl VEP</th><th>Points</th></tr></thead>
+    <tbody><tr><td><b>1</b></td><td><code>IVS3+1G&gt;A</code><br><span>Splice-site change</span></td><td><code>c.1413+1G&gt;A</code><br><span>Splice donor</span></td><td><b>5.5</b></td></tr>
+      <tr><td><b>2</b></td><td>Two-base deletion<br><span>Coding positions 1687–1688</span></td><td><code>c.1687_1688del</code><br><span>Frameshift</span></td><td><b>4.0</b></td></tr></tbody></table></div>
+  <div class="callout"><strong>Cell-type points: 0 for both</strong><span>The baseline and cell-type rankings agreed.</span></div>
+  <p class="source"><a href="https://pubmed.ncbi.nlm.nih.gov/17331980/">Kranz et al., Hum Mol Genet (2007)</a><a href="assets/ranked_variants.csv" download>Verified ranked CSV ↓</a></p>
+  <template class="notes"><p>Both alleles matched the published transcript consequences and ranked cleanly with scores 5.5 and 4.0.</p></template>
+</section>
+
+<section class="slide" id="ledger" data-short="Evidence ledger" data-time="6:25–7:35" aria-labelledby="ledger-title">
+  <h2 id="ledger-title">Where each point came from</h2>
+  <p class="lead">The ledger distinguishes unavailable evidence from an evaluated zero.</p>
+  <div class="table-scroll"><table class="results ledger"><thead><tr><th>Evidence block</th><th>Splice donor</th><th>Frameshift</th></tr></thead>
+  <tbody><tr><td>Rarity</td><td>+1.5</td><td><span class="missing">Missing</span></td></tr><tr><td>Consequence</td><td>+2.0</td><td>+2.0</td></tr><tr><td>Gene constraint</td><td><span class="missing">Missing</span></td><td><span class="missing">Missing</span></td></tr><tr><td>Inheritance</td><td>+2.0</td><td>+2.0</td></tr><tr><td>Cell-type context</td><td>0.0</td><td>0.0</td></tr><tr><th>Total</th><th>5.5</th><th>4.0</th></tr></tbody></table></div>
+  <p class="source"><a href="assets/evidence_ledger.csv" download>Open ledger CSV ↓</a><a href="assets/report.html" target="_blank" rel="noopener">Open expandable report ↗</a></p>
+  <template class="notes"><p>Every point maps to a row in the evidence ledger, explicitly flagging missing gnomAD frequency or constraint instead of hiding zeros.</p></template>
+</section>
+
+<section class="slide" id="igv" data-short="IGV" data-time="7:35–8:20" aria-labelledby="igv-title">
+  <h2 id="igv-title">What we can show in IGV</h2>
+  <p class="lead">The VCF locates the calls. Aligned reads are needed to inspect support.</p>
+  <div class="track" aria-label="Schematic of the two variant locations on chromosome 16">
+    <small>GRCh38 / chr16 · Schematic sites-only track</small>
+    <div class="track-line"><div class="pin"><strong>69,330,989</strong><span>GAA → G</span></div><div class="pin"><strong>69,334,520</strong><span>C → T</span></div></div>
+  </div>
+  <div class="two-up"><div><h3>With the bundled VCF</h3><p>Locate both reported alleles on the GRCh38 reference.</p></div><div><h3>With a matching indexed BAM or CRAM</h3><p>Inspect depth, read alignments, and allele support.</p></div></div>
+  <p class="source"><a href="https://igv.org/doc/desktop/UserGuide/tracks/alignments/viewing_alignments_basics/">IGV Desktop · Alignment evidence</a></p>
+  <template class="notes"><p>Point to the two GRCh38 chromosome 16 loci in IGV: sites-only VCF gives positions, while BAM/CRAM alignments verify read depth and phasing.</p></template>
+</section>
+
+<section class="slide" id="conclusion" data-short="Conclusion" data-time="8:20–9:15" aria-labelledby="conclusion-title">
+  <p class="eyebrow">SUMMARY</p>
+  <h2 id="conclusion-title">Faster, simpler, and auditable</h2>
+  <p class="lead">Bridging DNA sequences and clinical symptoms into one reproducible ranking pipeline.</p>
+  <div class="conclusion-grid">
+    <article class="panel"><h3>1 · Unified input to rank</h3><p>Replaces fragmented multi-tool pipelines by turning <strong>DNA sequence + doctor’s symptoms</strong> directly into a ranked candidate list.</p></article>
+    <article class="panel"><h3>2 · Verified allele replay</h3><p>Recovered both published COG8 alleles cleanly (<code>c.1413+1G&gt;A</code> at <strong>5.5</strong> pts and <code>c.1687_1688del</code> at <strong>4.0</strong> pts).</p></article>
+    <article class="panel"><h3>3 · Complete audit trail</h3><p>Every score links to an evidence ledger row, keeping ClinVar display-only and flagging missing gnomAD/constraint fields.</p></article>
+    <article class="panel"><h3>4 · Ready to scale</h3><p>Extensible to non-coding AlphaGenome tracks, IGV read validation, and full exome/genome evaluation benchmarks.</p></article>
+  </div>
+  <template class="notes"><p>Summarize the 4 takeaways: simplified DNA + symptoms input, verified end-to-end COG8 ranking, transparent evidence ledger, and clear path to full-genome and IGV validation.</p></template>
+</section>
+
+<section class="slide closing" id="close" data-short="Close" data-time="9:15–10:00" aria-labelledby="close-title">
+  <h2 id="close-title">Every rank has an evidence trail</h2>
+  <p class="lead">Two published alleles annotated end to end, with missing inputs visible in the ledger.</p>
+  <div class="two-up close-grid"><article class="panel"><h3>Run and review</h3><p><code>main</code> · Runnable snapshot and setup guide<br><code>hackathon/integration</code> · Combined development<br><code>feat/*</code> · Individual skills for review</p><a class="button primary" href="https://github.com/anishl135/clawbio-rare-variant-ranking">Open the GitHub repo ↗</a></article>
+  <article class="panel"><h3>Next evaluation</h3><p>Test on full exome candidate lists and measure when cell-type evidence helps or hurts ranking.</p><a class="button" href="https://github.com/anishl135/clawbio-rare-variant-ranking/blob/main/skills/ranker-benchmark/SKILL.md">Benchmark methodology ↗</a></article></div>
+  <template class="notes"><p>Close with the repo branches and next full-exome evaluation step.</p></template>
+</section>
+</main>
+<aside id="speaker" hidden aria-label="Presenter notes"><div class="speaker-head"><h2>Presenter notes</h2><button type="button" id="close-notes" aria-label="Close presenter notes">×</button></div><p id="timing"></p><div id="speaker-text"></div></aside>
+<footer class="deck-controls">
+  <div class="progress-track" aria-hidden="true"><div id="progress"></div></div>
+  <button id="previous" aria-label="Previous slide">←</button>
+  <label class="slide-picker"><span class="sr-only">Jump to slide</span><select id="slide-picker"></select></label>
+  <span id="counter" aria-live="polite"></span>
+  <button id="next" aria-label="Next slide">→</button>
+</footer>
+</body>
+</html>
