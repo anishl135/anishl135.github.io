@@ -1,719 +1,101 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anish Lohani, Biologist &amp; Builder</title>
-  <meta name="description" content="Anish Lohani, Biological Sciences student at Carnegie Mellon University in Qatar. RNA biology, computational splicing analysis, and software for the bench." />
-  <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0A0812" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0812'/%3E%3Cpath d='M16 20 C26 14 38 14 48 20' stroke='%239B5CFF' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M20 44 C30 38 42 38 48 42' stroke='%23FF6B9D' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
-
-  <!-- Typefaces -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
-
-  <!-- Motion libraries -->
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
-
-  <link rel="stylesheet" href="./src/style.css" />
-  <script defer src="./src/main.js"></script>
-</head>
-<body>
-
-  <!-- Decorative layers -->
-  <div class="noise" aria-hidden="true"></div>
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
-
-  <!-- ============ HEADER ============ -->
-  <header class="site-header" id="top">
-    <a class="brand" href="#top">Anish&nbsp;Lohani<span class="brand-dot">.</span></a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a href="#work">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#toolbox">Skills</a>
-      <a href="blog.html">Blog</a>
-    </nav>
-    <div class="header-actions">
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle colour theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.6 1.6M17.4 17.4L19 19M19 5l-1.6 1.6M6.6 17.4L5 19"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2z"/></svg>
-      </button>
-      <a class="btn btn-magnetic" href="https://docs.google.com/document/d/15gKohHXqlTC7N-YH6hN5duYEGXGX1iQi8hb42Xzvu74" target="_blank" rel="noopener">
-        <span class="btn-label">Resume</span>
-        <span class="btn-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="btn btn-magnetic" href="mailto:lohanianish4135@gmail.com">
-        <span class="btn-label">Say hello</span>
-        <span class="btn-arrow" aria-hidden="true">↗</span>
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-      </button>
-    </div>
-  </header>
-
-  <!-- ============ MOBILE NAV ============ -->
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-    <div class="mobile-menu-inner">
-      <a class="m-link" href="#about"><span class="m-index mono">01</span>About</a>
-      <a class="m-link" href="#research"><span class="m-index mono">02</span>Research</a>
-      <a class="m-link" href="#publications"><span class="m-index mono">03</span>Publications</a>
-      <a class="m-link" href="#work"><span class="m-index mono">04</span>Experience</a>
-      <a class="m-link" href="#projects"><span class="m-index mono">05</span>Projects</a>
-      <a class="m-link" href="#toolbox"><span class="m-index mono">06</span>Toolbox</a>
-      <a class="m-link" href="blog.html"><span class="m-index mono">07</span>Blog</a>
-      <a class="btn btn-big btn-magnetic" href="https://docs.google.com/document/d/15gKohHXqlTC7N-YH6hN5duYEGXGX1iQi8hb42Xzvu74" target="_blank" rel="noopener">
-        <span class="btn-label">Resume</span>
-        <span class="btn-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="btn btn-big btn-magnetic" href="mailto:lohanianish4135@gmail.com">
-        <span class="btn-label">Say hello</span>
-        <span class="btn-arrow" aria-hidden="true">↗</span>
-      </a>
-    </div>
-  </nav>
-
-  <main>
-
-    <!-- ============ HERO ============ -->
-    <section class="hero" aria-label="Introduction">
-      <span class="watermark watermark-hero" aria-hidden="true">AUG</span>
-      <div class="hero-outer">
-        <div class="hero-meta mono fade-up">
-          <span class="hero-meta-item"><span class="pulse-dot" aria-hidden="true"></span>Open to research, Summer '26</span>
-          <span class="hero-meta-item">Doha, Qatar · 25.2854° N, 51.5310° E</span>
-          <span class="hero-meta-item">CMU-Q · Biological Sciences</span>
-        </div>
-
-        <div class="hero-main">
-          <h1 class="hero-title" id="heroTitle">
-            <span class="h-line">The cell is the best</span>
-            <span class="h-line em-line">engineer I know.</span>
-            <span class="h-line">I study its code</span>
-            <span class="h-line">and write my own.</span>
-          </h1>
-
-          <div class="hero-visual" aria-hidden="true">
-            <div class="hero-helix" id="heroHelix"></div>
-            <p class="fig-note mono">fig. 00: a single strand, unwound</p>
+<!doctype html><html lang="en"><head><script>(()=>{try{const saved=localStorage.getItem('anish-theme');document.documentElement.dataset.theme=saved==='dark'||saved==='light'?saved:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}catch{document.documentElement.dataset.theme='light';}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f5e9"><meta name="description" content="Anish Lohani, Biological Sciences undergraduate at CMU-Q. Research in alternative RNA splicing, computational genomics and cancer biology."><title>Anish Lohani · RNA biology & computational research</title><link rel="stylesheet" href="./src/style.css"><script defer src="./src/main.js"></script><link rel="stylesheet" href="./src/theme.css"><link rel="stylesheet" href="./src/editorial.css"></head><body>
+<a class="skip-link" href="#research">Skip the illustrated introduction</a><header class="site-header" id="top"><a class="brand" href="#step-0">Anish Lohani<span class="brand-cell" aria-hidden="true">a</span></a><nav aria-label="Main navigation"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="https://docs.google.com/document/d/15gKohHXqlTC7N-YH6hN5duYEGXGX1iQi8hb42Xzvu74" target="_blank" rel="noopener">CV ↗</a><a class="contact-nav" href="#contact">Get in touch</a></nav><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A8 8 0 0 1 9 4a8 8 0 1 0 11 11Z"/></svg><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>Dark mode</span></button><button id="navToggle" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false">Menu</button></header><nav id="mobileMenu" hidden aria-label="Mobile navigation"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="https://docs.google.com/document/d/15gKohHXqlTC7N-YH6hN5duYEGXGX1iQi8hb42Xzvu74">CV ↗</a><a href="#contact">Get in touch</a></nav>
+<main><section class="journey" aria-label="An illustrated introduction to my research"><div class="stage"><div class="scene-wrap"><svg class="biology-scene" viewBox="0 0 900 760" role="img" aria-labelledby="scene-title scene-desc"><title id="scene-title">From a cell to RNA splicing</title><desc id="scene-desc">Scroll through a schematic cell, nucleus, pre-mRNA, alternative transcripts and a computational analysis workflow. Illustrations explain concepts; they are not experimental results.</desc>
+<defs><pattern id="speckle" width="47" height="43" patternUnits="userSpaceOnUse"><circle cx="8" cy="11" r="2" fill="#6d9a82" opacity=".12"/></pattern></defs>
+<g id="cell-camera"><g id="cell-shell"><path d="M145 226C192 78 401 37 577 98S796 216 808 399 668 658 494 669 237 612 145 486 104 350 145 226Z" fill="#dbe9c9" stroke="#6a947a" stroke-width="9"/><path d="M163 232C208 104 406 61 570 119S771 228 783 399 655 632 493 644 257 592 166 475 124 353 163 232Z" fill="url(#speckle)" stroke="#b7cfa4" stroke-width="13"/>
+<g fill="#d4b984" stroke="#a38b61" stroke-width="3"><path d="M240 221c40-58 123-26 108 11s-93 39-108-11Z"/><path d="M611 466c52-41 109 6 88 36s-105 7-88-36Z"/></g><g fill="none" stroke="#a38b61" stroke-width="3"><path d="m255 214 13 21 16-26 18 23 18-19M626 480l14 20 16-14 18 20"/></g>
+<g fill="none" stroke="#92b89a" stroke-width="10" stroke-linecap="round"><path d="M246 468q75-46 113 14M236 491q74-46 114 14M232 514q75-46 114 14M584 199q60-20 83 21M578 223q60-20 83 21M573 247q60-20 83 21"/></g>
+<g fill="#8aa98a"><circle cx="222" cy="350" r="7"/><circle cx="300" cy="590" r="6"/><circle cx="650" cy="360" r="6"/><circle cx="689" cy="288" r="5"/><circle cx="526" cy="560" r="7"/><circle cx="386" cy="167" r="6"/></g></g>
+<g id="nucleus"><path d="M316 287C359 219 473 206 541 259S591 394 541 451 397 486 335 434 282 342 316 287Z" fill="#d9cde6" stroke="#a48db5" stroke-width="7"/><path d="M332 296C367 239 466 225 527 274S572 391 525 437 407 468 350 421 302 346 332 296Z" fill="none" stroke="#c1afd1" stroke-width="3"/>
+<g id="chromatin" fill="none" stroke="#8b6c9f" stroke-width="5" stroke-linecap="round"><path d="M354 318c-30-49 105-48 85 0s-87 34-62 74 71-64 107-30-55 75-43 22 96-65 72-12M370 280q80-30 130 18"/></g></g></g>
+<g id="rna-camera" opacity="0"><g fill="none" stroke-linecap="round"><path id="intron-a" d="M235 385C272 367 221 277 251 231S347 207 343 260 306 354 354 385" stroke="#b49a75" stroke-width="8"/><path id="intron-b" d="M478 385C517 358 475 288 510 245S600 245 574 307 574 365 615 385" stroke="#b49a75" stroke-width="8"/>
+<path id="rna-exon-1" d="M110 385H235" stroke="#5e9077" stroke-width="28"/><path id="rna-exon-2" d="M354 385H478" stroke="#ad8aba" stroke-width="28"/><path id="rna-exon-3" d="M615 385H750" stroke="#5e9077" stroke-width="28"/>
+<path id="splice-join" d="M235 385H354M478 385H615" stroke="#5e9077" stroke-width="9" opacity="0"/>
+<path id="alt-join" d="M235 385Q430 322 615 385" stroke="#5e9077" stroke-width="9" opacity="0"/></g>
+<g class="svg-label" fill="#465d4c"><text x="71" y="393">5′</text><text x="776" y="393">3′</text><text x="135" y="442">Exon 1</text><text x="380" y="442">Exon 2</text><text x="649" y="442">Exon 3</text><text id="intron-label" x="270" y="182">Intron</text></g>
+<g id="isoform-two" opacity="0"><path d="M110 555H750" fill="none" stroke="#718d76" stroke-width="7"/><path d="M110 555H235M615 555H750" stroke="#5e9077" stroke-width="28"/><text x="110" y="610" class="svg-label">An alternative RNA: exon 2 is skipped</text></g>
+</g>
+<g id="analysis-view" opacity="0"><text x="170" y="170" class="svg-heading">Comparing the evidence</text><g class="tool-node"><rect x="150" y="230" width="220" height="60" rx="15"/><rect x="150" y="315" width="220" height="60" rx="15"/><rect x="150" y="400" width="220" height="60" rx="15"/><rect x="150" y="485" width="220" height="60" rx="15"/></g><g class="svg-label"><text x="185" y="268">rMATS</text><text x="185" y="353">LeafCutter</text><text x="185" y="438">DEXSeq</text><text x="185" y="523">MAJIQ</text></g><g stroke="#9aaf99" stroke-width="3" fill="none"><path d="M370 260C450 260 450 390 510 390M370 345Q450 345 510 390M370 430Q450 430 510 390M370 515C450 515 450 390 510 390"/></g><rect x="510" y="306" width="255" height="170" rx="25" fill="#d5e4c6" stroke="#92ae87" stroke-width="2"/><text x="542" y="365" class="svg-label">Confidence model</text><text x="542" y="399" class="svg-note">Bayesian prior with fHGB</text><text x="542" y="438" class="svg-note">Rank candidates for validation</text><text x="150" y="610" class="svg-note">Conceptual workflow · ongoing research (SpliceScore)</text></g><g id="bench-view" opacity="0"><path d="M140 530H780" stroke="#91a287" stroke-width="6" stroke-linecap="round"/><rect x="170" y="265" width="330" height="226" rx="18" fill="#f8f9f1" stroke="#72937a" stroke-width="6"/><rect x="188" y="284" width="294" height="185" rx="7" fill="#dae6d0"/><path d="M135 491H530L502 521H163Z" fill="#acc1a0" stroke="#72937a" stroke-width="4"/><g stroke="#789b73" stroke-width="7" stroke-linecap="round"><path d="M222 321h69m17 0h74m-160 30h136m-136 30h42m17 0h123m-182 30h104"/></g><g transform="translate(600 285) rotate(12)"><rect width="30" height="140" rx="12" fill="#ae91bc" stroke="#80698d" stroke-width="3"/><path d="M9 140h12l-6 66Z" fill="#c8d9cb" stroke="#72937a" stroke-width="2"/><path d="M8 0v-35h14V0" fill="#ae91bc" stroke="#80698d" stroke-width="3"/></g><g fill="#eff5ea" stroke="#72937a" stroke-width="3"><path d="M645 422v67a15 15 0 0 0 30 0v-67M697 422v67a15 15 0 0 0 30 0v-67"/></g><g fill="#b7a2c4"><path d="M648 466h24v22a12 12 0 0 1-24 0Z"/><path d="M700 458h24v30a12 12 0 0 1-24 0Z"/></g><path d="M628 431h116v18H628Z" fill="#c0d1ac"/><text x="205" y="590" class="svg-label">Computational analysis</text><text x="590" y="590" class="svg-label">Bench work</text><path d="M450 581h95m-10-7 10 7-10 7m-75-14-10 7 10 7" stroke="#8ba37b" stroke-width="3" fill="none"/></g></svg><p class="scene-caption">A schematic cell · scroll to look inside</p></div><div class="stage-bottom"><span>RNA biology & computational research</span><span id="stage-count">1 / 5</span></div><nav class="chapter-nav" aria-label="Introduction chapters"><a href="#step-0" aria-label="Chapter 1: Hello, I’m" aria-current="step"><span>1</span></a><a href="#step-1" aria-label="Chapter 2: The question that interests me" ><span>2</span></a><a href="#step-2" aria-label="Chapter 3: A closer look at splicing" ><span>3</span></a><a href="#step-3" aria-label="Chapter 4: My research at CMU-Q" ><span>4</span></a><a href="#step-4" aria-label="Chapter 5: From analysis to the lab" ><span>5</span></a></nav></div><div class="story-panels"><article class="story-step is-active" id="step-0" data-step="0"><p class="chapter-label">Hello, I’m</p><h1>Anish Lohani.</h1><figure class="periodic-name"><div class="periodic-tiles is-swirling" role="group" aria-label="Anish in periodic-table elements"><button class="element-tile" type="button" aria-label="Inspect Anishnium (fictional element)" aria-pressed="false"><span class="element-card"><span class="element-face element-face-front"><span class="element-meta"><span>135</span><span>187.393</span></span><span class="element-greek" lang="el">ανιση</span><span class="element-symbol">A</span><span class="element-name">Anishnium</span><span class="element-electrons">[Og] 8s<sup>2</sup> 6f<sup>14</sup> 7d<sup>1</sup></span></span><span class="element-face element-face-back"><span class="element-back-title">Anishnium</span><span class="element-back-text">Synthetic element with a single known atom, and it's the one running this website. First isolated in Kathmandu, now detected in Doha and Pittsburgh.</span></span></span></button><button class="element-tile" type="button" aria-label="Inspect Nickel" aria-pressed="false"><span class="element-card"><span class="element-face element-face-front"><span class="element-meta"><span>28</span><span>58.693</span></span><span class="element-symbol">Ni</span><span class="element-name">Nickel</span><span class="element-electrons">[Ar] 3d<sup>8</sup> 4s<sup>2</sup></span></span><span class="element-face element-face-back"><span class="element-back-title">Nickel</span><span class="element-back-text">Contributes to stainless steel Anish</span></span></span></button><button class="element-tile" type="button" aria-label="Inspect Sulphur" aria-pressed="false"><span class="element-card"><span class="element-face element-face-front"><span class="element-meta"><span>16</span><span>32.066</span></span><span class="element-symbol">S</span><span class="element-name">Sulphur</span><span class="element-electrons">[Ne] 3s<sup>2</sup> 3p<sup>4</sup></span></span><span class="element-face element-face-back"><span class="element-back-title">Sulphur</span><span class="element-back-text">Forms strong disulphide like bond in Anish</span></span></span></button><button class="element-tile" type="button" aria-label="Inspect Hydrogen" aria-pressed="false"><span class="element-card"><span class="element-face element-face-front"><span class="element-meta"><span>1</span><span>1.008</span></span><span class="element-symbol">H</span><span class="element-name">Hydrogen</span><span class="element-electrons">1s<sup>1</sup></span></span><span class="element-face element-face-back"><span class="element-back-title">Hydrogen</span><span class="element-back-text">Like first element, Anish always strives to be the first</span></span></span></button></div></figure><p class="story-lead">I study how cells process RNA, and I build pipelines to understand how RNA splicing works in cancer.</p><p class="story-note">I’m a Biological Sciences undergraduate at Carnegie Mellon University in Qatar, working in the Younis Lab.</p><div class="hello-person"><img src="./public/images/anish-lohani.jpg" alt="Anish Lohani"><span>From Kathmandu, Nepal <br>Currently in Doha, Qatar</span></div><a class="scroll-invitation" href="#step-1">Scroll to explore my research <span>↓</span></a><a class="skip-story" href="#research">Or go straight to my work ↗</a></article><article class="story-step " id="step-1" data-step="1"><p class="chapter-label">The question that interests me</p><h2>What happens <br>between a gene <br>and its message?</h2><p class="story-lead">A cell copies a gene into RNA. Before that RNA can be used, it needs to be processed.</p><p class="story-note">My research focuses on splicing: the step that removes introns and joins exons.</p></article><article class="story-step " id="step-2" data-step="2"><p class="chapter-label">A closer look at splicing</p><h2>The same RNA can <br>be processed <br>in different ways.</h2><p class="story-lead">Cells can include or skip particular exons, producing different RNA transcripts from the same gene.</p><p class="story-note">I’m interested in how these patterns differ between normal and breast-cancer cells.</p></article><article class="story-step " id="step-3" data-step="3"><p class="chapter-label">My research at CMU-Q</p><h2>Which changes <br>should we <br>follow up?</h2><p class="story-lead">Different analysis tools do not always agree. I compare their predictions to identify splicing changes worth investigating.</p><p class="story-note">My current work combines rMATS, LeafCutter, DEXSeq and MAJIQ outputs from short read RNAseq and outputs Harmonized junctions with Long Read calibrated confidence.</p></article><article class="story-step " id="step-4" data-step="4"><p class="chapter-label">From analysis to the lab</p><h2>I work on both <br>sides of the <br>experiment.</h2><p class="story-lead">I build reproducible Python and R workflows, and perform wet-lab validation using cloning, protein assays and cell culture.</p><p class="story-note">Below are the projects, research experiences and people that have shaped that work.</p><a class="solid-link" href="#research">Explore my work ↓</a></article></div></section>
+<section id="research" class="content-section"><div class="section-heading"><p>Research & Pipeline</p><h2>What I’m working on</h2><span>Younis Lab · Carnegie Mellon University in Qatar</span></div><div class="research-feature"><div class="project-number">01</div><article><div class="status"><i></i> Ongoing research</div><h3>Finding reliable changes in RNA splicing</h3><p>I analyse breast-cancer RNA-seq data and compare splicing predictions across four tools. The aim is to bring those predictions together into a ranked set of candidates for experimental follow-up.</p><div class="project-facts"><div><h4>The biological question</h4><p>How do major introns, minor introns and twintrons differ between normal and cancer cell lines?</p></div><div><h4>My contribution</h4><p>Analysis pipelines, cross-tool comparisons, visualisation and Long Read calibrated confidence model.</p></div></div><p class="method-line">Python · R · rMATS · LeafCutter · DEXSeq · MAJIQ</p><div class="project-links"><a href="projects/SpliceScore_FINAL_report.html">View analysis report ↗</a><a href="projects/SpliceScore_differential_FINAL.html">Differential analysis ↗</a></div><details><summary>More about the methods and the lab</summary><p>The work uses public breast-cancer datasets including MCF10A, MCF7, T47D and MDA-MB-231. My earlier Streamlit pipeline covered FASTQ-to-BAM alignment with Rsubread, sorting and indexing with samtools, featureCounts-based expression analysis and splicing visualisation.</p><p>The Younis Lab studies post-transcriptional regulation, minor intron splicing and cancer biology. I lead the computational biology research in the lab</p><a href="https://www.cmu.edu/bio/people/faculty/younis.html">Read about the Younis Lab ↗</a></details></article></div>
+<div class="research-feature"><div class="project-number">02</div><article><p class="status">Research software</p><h3>Twintron Detect</h3><p>A tool for scanning RNA-seq to detect candidate twintrons (introns nested within other introns) and compare candidate events across conditions.</p><div class="project-links"><a href="https://github.com/anishl135/TwintronDetect">Explore the code ↗</a><a href="projects/twintron_report_50.html">View example report ↗</a></div></article></div>
+<details class="more-projects"><summary>Other things I’ve built <span>Web tools, teaching projects & hardware</span></summary><div class="projects-grid"><a class="p-card reveal" href="https://anishl135.com.np/younis_lab/" target="_blank" rel="noopener">
+          <div class="p-card-top mono">
+            <span class="p-index">P-02</span>
+            <span class="p-arrow" aria-hidden="true">↗</span>
           </div>
-        </div>
-
-        <!-- ============ PERIODIC NAMEPLATE: ANiSH ============ -->
-        <div class="periodic-block hero-periodic">
-        <div class="periodic-row">
-          <div class="p-tile p-tile-a" tabindex="0">
-            <div class="p-tile-inner">
-              <div class="p-tile-face p-tile-front">
-                <span class="p-num mono">135</span>
-                <span class="p-flip-hint" aria-hidden="true">↻</span>
-                <span class="p-orbit" aria-hidden="true"><i class="p-orbit-ring p-orbit-ring-1"></i><i class="p-orbit-ring p-orbit-ring-2"></i><i class="p-orbit-nucleus"></i></span>
-                <span class="p-symbol">A</span>
-                <span class="p-name">Anishnium</span>
-                <span class="p-mass mono">187.393</span>
-                <span class="p-config mono">[Og] 8s&sup2; 6f&sup1;&#8308; 7d&sup1;</span>
-                <span class="p-meta mono">synthetic · one atom</span>
-                <span class="p-class">Human</span>
-                <span class="p-ruler" aria-hidden="true"></span>
-              </div>
-              <div class="p-tile-face p-tile-back" aria-hidden="true">
-                <span class="p-fact-symbol">A</span>
-                <span class="p-fact-label mono">About me</span>
-                <p class="p-fact-text">Synthetic element with a single known atom, and it's the one running this website. First isolated in Kathmandu, now detected in Doha and Pittsburgh.</p>
-              </div>
-            </div>
+          <h3 class="p-title">Younis Lab Website</h3>
+          <p class="p-desc">A website I built for the Younis Lab at CMU-Q, research overview, people and publications, designed to make the lab's science easy to browse.</p>
+          <div class="tag-list mono">
+            <span>Web</span><span>HTML/CSS</span><span>Lab tools</span>
           </div>
-          <div class="p-tile p-tile-ni" tabindex="0">
-            <div class="p-tile-inner">
-              <div class="p-tile-face p-tile-front">
-                <span class="p-num mono">28</span>
-                <span class="p-flip-hint" aria-hidden="true">↻</span>
-                <span class="p-orbit" aria-hidden="true"><i class="p-orbit-ring p-orbit-ring-1"></i><i class="p-orbit-ring p-orbit-ring-2"></i><i class="p-orbit-nucleus"></i></span>
-                <span class="p-symbol">Ni</span>
-                <span class="p-name">Nickel</span>
-                <span class="p-mass mono">58.693</span>
-                <span class="p-config mono">[Ar] 3d&#8310; 4s&sup2;</span>
-                <span class="p-meta mono">1751 · Cronstedt</span>
-                <span class="p-class">Transition Metal</span>
-                <span class="p-ruler" aria-hidden="true"></span>
-              </div>
-              <div class="p-tile-face p-tile-back" aria-hidden="true">
-                <span class="p-fact-symbol">Ni</span>
-                <span class="p-fact-label mono">Element fact</span>
-                <p class="p-fact-text">Named “Kupfernickel”, devil's copper, by miners who couldn't get copper out of it. It's ferromagnetic, so yes: it sticks to fridges.</p>
-              </div>
-            </div>
+        </a><a class="p-card reveal" href="https://github.com/anishl135" target="_blank" rel="noopener">
+          <div class="p-card-top mono">
+            <span class="p-index">P-03</span>
+            <span class="p-arrow" aria-hidden="true">↗</span>
           </div>
-          <div class="p-tile p-tile-s" tabindex="0">
-            <div class="p-tile-inner">
-              <div class="p-tile-face p-tile-front">
-                <span class="p-num mono">16</span>
-                <span class="p-flip-hint" aria-hidden="true">↻</span>
-                <span class="p-orbit" aria-hidden="true"><i class="p-orbit-ring p-orbit-ring-1"></i><i class="p-orbit-ring p-orbit-ring-2"></i><i class="p-orbit-nucleus"></i></span>
-                <span class="p-symbol">S</span>
-                <span class="p-name">Sulfur</span>
-                <span class="p-mass mono">32.066</span>
-                <span class="p-config mono">[Ne] 3s&sup2; 3p&#8308;</span>
-                <span class="p-meta mono">antiquity · always here</span>
-                <span class="p-class">Nonmetal</span>
-                <span class="p-ruler" aria-hidden="true"></span>
-              </div>
-              <div class="p-tile-face p-tile-back" aria-hidden="true">
-                <span class="p-fact-symbol">S</span>
-                <span class="p-fact-label mono">Element fact</span>
-                <p class="p-fact-text">Ancient “brimstone”, and the chemistry behind why onions make you cry. In the lab, its smell usually means something interesting is happening.</p>
-              </div>
-            </div>
+          <h3 class="p-title">Interactive Biochemical Pathway Creator</h3>
+          <p class="p-desc">Draw, connect and simulate metabolic pathways in the browser, built for teaching metabolism without the static textbook diagram.</p>
+          <div class="tag-list mono">
+            <span>Web</span><span>Python</span><span>Graphs</span>
           </div>
-          <div class="p-tile p-tile-h" tabindex="0">
-            <div class="p-tile-inner">
-              <div class="p-tile-face p-tile-front">
-                <span class="p-num mono">1</span>
-                <span class="p-flip-hint" aria-hidden="true">↻</span>
-                <span class="p-orbit" aria-hidden="true"><i class="p-orbit-ring p-orbit-ring-1"></i><i class="p-orbit-ring p-orbit-ring-2"></i><i class="p-orbit-nucleus"></i></span>
-                <span class="p-symbol">H</span>
-                <span class="p-name">Hydrogen</span>
-                <span class="p-mass mono">1.008</span>
-                <span class="p-config mono">1s&sup1;</span>
-                <span class="p-meta mono">1766 · Cavendish</span>
-                <span class="p-class">Nonmetal</span>
-                <span class="p-ruler" aria-hidden="true"></span>
-              </div>
-              <div class="p-tile-face p-tile-back" aria-hidden="true">
-                <span class="p-fact-symbol">H</span>
-                <span class="p-fact-label mono">Element fact</span>
-                <p class="p-fact-text">The universe's most abundant element: one proton, one electron, and the entire engine of acids and bases behind every pH you've ever calculated.</p>
-              </div>
-            </div>
+        </a><a class="p-card reveal" href="https://github.com/anishl135" target="_blank" rel="noopener">
+          <div class="p-card-top mono">
+            <span class="p-index">P-04</span>
+            <span class="p-arrow" aria-hidden="true">↗</span>
           </div>
-        </div>
-          <p class="fig-note mono">fig. 05, the periodic table of me: <strong>A + Ni + S + H</strong></p>
-        </div>
-
-        <div class="hero-foot">
-          <p class="hero-sub mono">
-            I'm <strong>Anish Lohani</strong>, an aspiring researcher fluent in both wet and dry lab.
-            RNA biology meets computation, dissecting alternative splicing at the Younis Lab, CMU-Q,
-            while building the software that makes the data talk.
-          </p>
-          <a class="hero-scroll" href="#about" aria-label="Scroll to about">
-            <span class="hero-scroll-text mono">Scroll</span>
-            <span class="hero-scroll-line" aria-hidden="true"></span>
-          </a>
-        </div>
-
-        <!-- decorative nucleotide rail -->
-        <div class="seq-tape" aria-hidden="true">
-          <span>A</span><span>U</span><span>G</span><span>C</span><span>A</span><span>U</span><span>G</span><span>C</span>
-          <span>A</span><span>U</span><span>G</span><span>C</span><span>A</span><span>U</span><span>G</span><span>C</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>RNA splicing</span><i>✳</i>
-        <i class="seq-glyph mono">A·U</i>
-        <span>computational biology</span><i>✳</i>
-        <span>Python</span><i>✳</i>
-        <span>R</span><i>✳</i>
-        <span>AlphaFold</span><i>✳</i>
-        <i class="seq-glyph mono">G·C</i>
-        <span>ELISA</span><i>✳</i>
-        <span>flow cytometry</span><i>✳</i>
-        <span>Gibson cloning</span><i>✳</i>
-        <span>machine learning</span><i>✳</i>
-        <span>Doha → Pittsburgh → Kathmandu</span><i>✳</i>
-        <span>RNA splicing</span><i>✳</i>
-        <i class="seq-glyph mono">A·U</i>
-        <span>computational biology</span><i>✳</i>
-        <span>Python</span><i>✳</i>
-        <span>R</span><i>✳</i>
-        <span>AlphaFold</span><i>✳</i>
-        <i class="seq-glyph mono">G·C</i>
-        <span>ELISA</span><i>✳</i>
-        <span>flow cytometry</span><i>✳</i>
-        <span>Gibson cloning</span><i>✳</i>
-        <span>machine learning</span><i>✳</i>
-        <span>Doha → Pittsburgh → Kathmandu</span><i>✳</i>
-      </div>
-    </div>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about">
-      <span class="watermark" aria-hidden="true">RNA</span>
-
-      <!-- Portrait -->
-      <div class="image-panel portrait-panel reveal" style="margin-bottom: 3rem;">
-        <span class="p-specimen mono">specimen · no. 135 · Anishnium</span>
-        <div class="p-orbit portrait-orbit" aria-hidden="true"><i class="p-orbit-ring p-orbit-ring-1"></i><i class="p-orbit-ring p-orbit-ring-2"></i><i class="p-orbit-nucleus"></i></div>
-        <img src="https://www.anishlohani.com.np/assets/img/me.jpg" alt="Anish Lohani, Biological Sciences student at Carnegie Mellon University in Qatar" loading="lazy" />
-        <span class="image-panel-caption mono">Anish Lohani · CMU-Q, RNA biology &amp; computation</span>
-        <span class="p-ruler portrait-ruler" aria-hidden="true"></span>
-      </div>
-
-      <div class="section-head reveal">
-        <span class="section-index mono">01 <span class="base-tag" aria-hidden="true">5'UTR</span></span>
-        <div class="section-head-txt">
-          <p class="section-label mono">About</p>
-          <h2 class="section-title">Kathmandu → Doha → wherever the science takes me.</h2>
-        </div>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-main">
-          <p class="reveal">I grew up taking things apart in Kathmandu, first toys, then microscopes, then my own
-          lab notebooks. I graduated as valedictorian of <strong>Budhanilkantha School</strong> and moved to
-          Education City, Doha, to study <strong>Biological Sciences at Carnegie Mellon University in Qatar</strong>.</p>
-          <p class="reveal">My thesis-length obsession is <strong>RNA biology</strong>: the layer where the genome
-          makes its most interesting decisions. I split my week between the wet lab, the command line and
-          the writing desk, because a result you can't communicate is a result you don't have.</p>
-          <p class="reveal">In the long run I want to build <strong>computational tools that change how biology
-          is done</strong>, the kind researchers open the way they open a pipette. I'm looking for research
-          opportunities in computational genomics, and I'm always up for a hard problem.</p>
-
-          <div class="edu reveal">
-            <div class="edu-row">
-              <div class="edu-main">
-                <h3>BS Biological Sciences</h3>
-                <p class="mono">Carnegie Mellon University in Qatar · 2024 to present</p>
-              </div>
-              <span class="edu-note mono">Introduction to Computational Biology · Cell Biology · Virology</span>
-            </div>
-            <div class="edu-row">
-              <div class="edu-main">
-                <h3>Valedictorian</h3>
-                <p class="mono">Budhanilkantha School · Nepal · 2023</p>
-              </div>
-              <span class="edu-note mono">National merit, class of 2023</span>
-            </div>
-            <div class="edu-row">
-              <div class="edu-main">
-                <h3>QSIURP Research Grant</h3>
-                <p class="mono">Carnegie Mellon University in Qatar · Summer 2026</p>
-              </div>
-              <span class="edu-note mono">Qatar Student-Initiated Undergraduate Research Program: competitive funding for student-proposed summer research</span>
-            </div>
-	    <div class="edu-row">
-              <div class="edu-main">
-                <h3>Dean's List</h3>
-                <p class="mono">Carnegie Mellon University in Qatar> </p> <p> F24 | S25 | F26 | S26 </p>
-              </div>
-              <span class="edu-note mono">4.0 GPA</span>
-            </div>
-
+          <h3 class="p-title">DNA Sequence Processor</h3>
+          <p class="p-desc">GC content, transcription, translation and open-reading-frame scanning from a single FASTA, the Swiss Army knife of sequence files.</p>
+          <div class="tag-list mono">
+            <span>Python</span><span>Bioinformatics</span><span>CLI</span>
           </div>
-        </div>
-
-        <aside class="stats reveal" aria-label="Quick numbers">
-          <div class="stat">
-            <span class="stat-num" data-count="1" data-suffix="">0</span>
-            <span class="stat-label mono">peer-reviewed publication</span>
+        </a><a class="p-card reveal" href="https://github.com/anishl135" target="_blank" rel="noopener">
+          <div class="p-card-top mono">
+            <span class="p-index">P-05</span>
+            <span class="p-arrow" aria-hidden="true">↗</span>
           </div>
-          <div class="stat">
-            <span class="stat-num" data-count="4" data-suffix="">0</span>
-            <span class="stat-label mono">splicing algorithms in my pipeline</span>
+          <h3 class="p-title">Biochem Data Plotter</h3>
+          <p class="p-desc">A plotting toolkit for enzyme kinetics and spectrophotometry data, transform, fit and publish figures without leaving the terminal.</p>
+          <div class="tag-list mono">
+            <span>Python</span><span>matplotlib</span><span>Data viz</span>
           </div>
-          <div class="stat">
-            <span class="stat-num" data-count="6" data-suffix="">0</span>
-            <span class="stat-label mono">research roles</span>
+        </a><a class="p-card reveal" href="https://github.com/anishl135" target="_blank" rel="noopener">
+          <div class="p-card-top mono">
+            <span class="p-index">P-06</span>
+            <span class="p-arrow" aria-hidden="true">↗</span>
           </div>
-          <div class="stat">
-            <span class="stat-num" data-count="13" data-suffix="">0</span>
-            <span class="stat-label mono">countries so far</span>
+          <h3 class="p-title">Image → ASCII Art</h3>
+          <p class="p-desc">Downsamples photographs into terminal-ready ASCII with adjustable dithering. The fastest way to make your labmates laugh.</p>
+          <div class="tag-list mono">
+            <span>Python</span><span>Image processing</span>
           </div>
-        </aside>
-      </div>
-
-      <!-- figures: central dogma + tRNA -->
-      <div class="figure-row">
-        <figure class="card figure-card reveal">
-          <div class="card-top mono">
-            <span class="card-tag">Fig. 03: central dogma</span>
+        </a><a class="p-card reveal" href="https://github.com/anishl135" target="_blank" rel="noopener">
+          <div class="p-card-top mono">
+            <span class="p-index">P-07</span>
+            <span class="p-arrow" aria-hidden="true">↗</span>
           </div>
-          <svg class="dogma-diagram" viewBox="0 0 600 170" role="img" aria-label="Central dogma of molecular biology">
-            <defs>
-              <marker id="cdArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0 0 L10 5 L0 10 z" fill="currentColor" />
-              </marker>
-            </defs>
-            <g class="cd-dna">
-              <path d="M40 80 Q 52 60 64 80 T 88 80 T 112 80 T 136 80" />
-              <path d="M40 80 Q 52 100 64 80 T 88 80 T 112 80 T 136 80" />
-              <line x1="64" y1="72" x2="64" y2="88" />
-              <line x1="88" y1="72" x2="88" y2="88" />
-              <line x1="112" y1="72" x2="112" y2="88" />
-            </g>
-            <text class="cd-label" x="88" y="132">DNA</text>
-            <line class="cd-arrow" x1="172" y1="80" x2="202" y2="80" marker-end="url(#cdArrow)" />
-            <text class="cd-sub" x="187" y="52">transcription</text>
-            <g class="cd-mrna">
-              <path d="M232 80 Q 252 60 272 80 Q 292 100 312 80 Q 332 60 352 80" />
-              <circle cx="272" cy="78" r="3" />
-              <circle cx="312" cy="82" r="3" />
-            </g>
-            <text class="cd-label" x="292" y="132">mRNA</text>
-            <line class="cd-arrow" x1="392" y1="80" x2="422" y2="80" marker-end="url(#cdArrow)" />
-            <text class="cd-sub" x="407" y="52">translation</text>
-            <g class="cd-protein">
-              <line x1="462" y1="80" x2="542" y2="80" />
-              <circle cx="472" cy="80" r="8" />
-              <circle cx="497" cy="80" r="8" />
-              <circle cx="522" cy="80" r="8" />
-              <circle cx="547" cy="80" r="8" />
-            </g>
-            <text class="cd-label" x="505" y="132">protein</text>
-          </svg>
-          <figcaption class="fig-note mono">DNA writes, RNA reads, proteins do the work.</figcaption>
-        </figure>
-
-        <figure class="card figure-card reveal">
-          <div class="card-top mono">
-            <span class="card-tag">Fig. 04: transfer RNA</span>
+          <h3 class="p-title">Smart Roomba</h3>
+          <p class="p-desc">A line-following, obstacle-avoiding robot that maps a room as it moves, my first love affair with sensors and control loops.</p>
+          <div class="tag-list mono">
+            <span>Arduino</span><span>C++</span><span>IoT</span>
           </div>
-          <svg class="trna-diagram" viewBox="0 0 320 320" role="img" aria-label="Cloverleaf structure of transfer RNA">
-            <g class="trna">
-              <line x1="130" y1="30" x2="130" y2="115" />
-              <line x1="190" y1="30" x2="190" y2="115" />
-              <g class="trna-tick">
-                <line x1="136" y1="50" x2="184" y2="50" />
-                <line x1="136" y1="66" x2="184" y2="66" />
-                <line x1="136" y1="82" x2="184" y2="82" />
-                <line x1="136" y1="98" x2="184" y2="98" />
-              </g>
-              <text class="trna-label" x="106" y="26">5'</text>
-              <text class="trna-label" x="200" y="26">3'</text>
-              <path class="trna-arm" d="M160 130 L 120 130 L 96 124" />
-              <circle class="trna-loop" cx="66" cy="112" r="28" />
-              <text class="trna-label" x="38" y="164">D-loop</text>
-              <path class="trna-arm" d="M160 130 L 200 130 L 224 124" />
-              <circle class="trna-loop" cx="254" cy="112" r="28" />
-              <text class="trna-label" x="232" y="164">TψC</text>
-              <path class="trna-arm" d="M160 140 L 160 205" />
-              <circle class="trna-loop" cx="160" cy="238" r="30" />
-              <g class="trna-tick">
-                <line x1="146" y1="238" x2="174" y2="238" />
-              </g>
-              <text class="trna-label" x="132" y="292">anticodon</text>
-              <circle class="trna-loop trna-loop-sm" cx="226" cy="210" r="12" />
-              <text class="trna-label" x="206" y="248">variable</text>
-              <circle class="trna-hub" cx="160" cy="130" r="5" />
-            </g>
-          </svg>
-          <figcaption class="fig-note mono">the adapter that reads three letters at a time</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ IMAGE BREAK ============ -->
-    <div class="image-break" aria-hidden="true">
-      <img src="https://images.unsplash.com/photo-1552072092-7f9b8d63efcb?w=1920&q=80" alt="" loading="lazy" />
-      <div class="image-break-overlay">
-        <span class="image-break-text">"One gene, many messages."</span>
-      </div>
-    </div>
-
-    <!-- ============ RESEARCH ============ -->
-    <section class="section" id="research">
-      <div class="section-head reveal">
-        <span class="section-index mono">02 <span class="base-tag" aria-hidden="true">5'–A·U–3'</span></span>
-        <div class="section-head-txt">
-          <p class="section-label mono">Current research</p>
-          <h2 class="section-title">Splicing is where the genome gets creative.</h2>
-        </div>
-      </div>
-
-      <div class="research-grid">
-        <article class="card research-card reveal">
-          <!-- Card image -->
-          <div class="card-image">
-            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80" alt="RNA molecular structure" loading="lazy" />
+        </a><a class="p-card reveal" href="https://github.com/anishl135" target="_blank" rel="noopener">
+          <div class="p-card-top mono">
+            <span class="p-index">P-08</span>
+            <span class="p-arrow" aria-hidden="true">↗</span>
           </div>
-          <div class="card-top mono">
-            <span class="card-tag">Younis Lab · CMU-Q</span>
-            <span class="card-date">Spring 2026 to now</span>
+          <h3 class="p-title">Chemistry toolbelt</h3>
+          <p class="p-desc">Molar-mass from formula, pH from concentration, a growing set of chemistry utilities that keep finding their way into my notebooks.</p>
+          <div class="tag-list mono">
+            <span>Python</span><span>Chemistry</span>
           </div>
-          <h3 class="card-title">Dissecting the dark matter of splicing</h3>
-          <p class="card-body">
-            One gene, many messages, alternative splicing is how a single DNA sequence encodes a
-            whole repertoire of proteins. I analyse differential splicing across cell states with
-            four independent algorithms, <strong>leafcutter, DEXSeq, MAJIQ and rMATs</strong>,
-            four dialects of the same biological story. My current project builds a
-            <strong>confidence matrix</strong>, an XGBoost model trained on all four tools'
-            outputs that scores every candidate splicing change and surfaces the biologically
-            relevant ones as a single, exhaustive catalogue for the wet lab to chase.
-          </p>
-
-          <p class="lab-label mono">What I do in the lab</p>
-          <ul class="lab-list">
-            <li><strong>Consensus calls</strong>, run all four splicing algorithms on the same cell-state
-            comparisons and reconcile where they disagree, so a change is only called when the
-            tools line up.</li>
-            <li><strong>Confidence matrix with XGBoost</strong>, a gradient-boosted model that learns from the four
-            tools' outputs, junction reads, exon-level counts, PSI estimates, to score how
-            confident we are in every splicing change and rank them for the wet lab to chase.</li>
-            <li><strong>Dry lab → wet lab</strong>, the breast-cancer splicing analysis starts as dry lab in Nepal,
-            and every candidate finding gets validated at the bench in Doha. Same story, both sides
-            of the pipette.</li>
-            <li><strong>Lab tooling</strong>, Python and R tools for the splicing pipeline: reproducible analysis
-            scripts, figure pipelines and data prep the whole group actually uses.</li>
-          </ul>
-
-          <ul class="tag-list mono">
-            <li>RNA biology</li>
-            <li>deep learning</li>
-            <li>genomics</li>
-          </ul>
-        </article>
-
-        <div class="research-side">
-          <article class="card side-card splice-card reveal">
-            <div class="card-top mono">
-              <span class="card-tag">Fig. 01: alternative splicing</span>
-            </div>
-            <svg class="splice-diagram" viewBox="0 0 560 250" role="img" aria-label="Alternative splicing diagram">
-              <g class="s-gene">
-                <line x1="30" y1="34" x2="530" y2="34" />
-                <text class="s-label" x="18" y="30">5'</text>
-                <text class="s-label" x="540" y="30">3'</text>
-                <rect class="s-exon" x="44" y="26" width="72" height="16" rx="3" />
-                <rect class="s-exon" x="164" y="26" width="56" height="16" rx="3" />
-                <rect class="s-exon" x="266" y="26" width="88" height="16" rx="3" />
-                <rect class="s-exon" x="400" y="26" width="74" height="16" rx="3" />
-                <text class="s-label s-label-strong" x="48" y="16">E1</text>
-                <text class="s-label s-label-strong" x="168" y="16">E2</text>
-                <text class="s-label s-label-strong" x="270" y="16">E3</text>
-                <text class="s-label s-label-strong" x="404" y="16">E4</text>
-              </g>
-              <g class="s-iso">
-                <line x1="30" y1="120" x2="530" y2="120" />
-                <rect class="s-box" x="44" y="112" width="72" height="16" rx="3" />
-                <rect class="s-box" x="164" y="112" width="56" height="16" rx="3" />
-                <rect class="s-box" x="266" y="112" width="88" height="16" rx="3" />
-                <rect class="s-box" x="400" y="112" width="74" height="16" rx="3" />
-                <path class="s-junction" d="M120 112 Q 140 100 160 112" />
-                <path class="s-junction" d="M224 112 Q 245 100 262 112" />
-                <path class="s-junction" d="M358 112 Q 379 100 396 112" />
-                <text class="s-label" x="36" y="98">isoform α: all exons</text>
-              </g>
-              <g class="s-iso">
-                <line x1="30" y1="172" x2="530" y2="172" />
-                <rect class="s-box" x="44" y="164" width="72" height="16" rx="3" />
-                <rect class="s-box" x="164" y="164" width="56" height="16" rx="3" />
-                <rect class="s-box" x="400" y="164" width="74" height="16" rx="3" />
-                <path class="s-junction" d="M120 164 Q 210 152 396 164" />
-                <text class="s-label" x="36" y="150">isoform β: skips exon 3</text>
-              </g>
-              <g class="s-iso">
-                <line x1="30" y1="224" x2="530" y2="224" />
-                <rect class="s-box" x="44" y="216" width="72" height="16" rx="3" />
-                <rect class="s-box" x="266" y="216" width="88" height="16" rx="3" />
-                <rect class="s-box" x="400" y="216" width="74" height="16" rx="3" />
-                <path class="s-junction" d="M120 216 Q 195 204 262 216" />
-                <path class="s-junction" d="M358 216 Q 379 204 396 216" />
-                <text class="s-label" x="36" y="202">isoform γ: skips exon 2</text>
-              </g>
-            </svg>
-            <p class="card-body">One gene, four exons: three different messages.</p>
-          </article>
-
-          <article class="card side-card reveal">
-            <div class="card-top mono">
-              <span class="card-tag">Currently learning</span>
-            </div>
-            <ul class="now-list">
-              <li><span class="now-mark" aria-hidden="true">→</span> CNN architectures for genomics</li>
-              <li><span class="now-mark" aria-hidden="true">→</span> Transformer models for RNA</li>
-              <li><span class="now-mark" aria-hidden="true">→</span> Building lab software people actually use</li>
-              <li><span class="now-mark" aria-hidden="true">→</span> Reading <em>The Gene</em>: Siddhartha Mukherjee</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-
-      <!-- ============ ABOUT THE LAB: Younis Lab ============ -->
-      <article class="card lab-card reveal">
-        <div class="card-top mono">
-          <span class="card-tag">About the lab</span>
-          <span class="card-date">Younis Lab · CMU-Q</span>
-        </div>
-        <div class="lab-card-grid">
-          <div class="lab-card-main">
-            <h3 class="card-title sm">The lab that turns one gene into many messages.</h3>
-            <p class="card-body">
-              The Younis Lab studies <strong>post-transcriptional gene regulation</strong>, how the
-              spliceosome strips introns out of pre-mRNA with surgical precision, and how splicing
-              mistakes push cells toward disease. Its signature line of work: <strong>minor
-              introns</strong>, a rare class removed by a specialised spliceosome, act as
-              stress-induced molecular switches whose activity is controlled by the unstable catalytic
-              RNA <strong>U6atac</strong>. Projects mix dry and wet lab, RNA-seq, high-throughput
-              screening and drug discovery, with undergraduates co-authoring the papers.
-            </p>
-            <ul class="tag-list mono">
-              <li>RNA biology</li>
-              <li>minor intron splicing</li>
-              <li>spliceosome</li>
-              <li>cancer biology</li>
-            </ul>
-          </div>
-          <div class="lab-card-side">
-            <div class="lab-fact">
-              <span class="lab-fact-label mono">Principal investigator</span>
-              <span class="lab-fact-value">Dr. Ihab Younis</span>
-              <span class="lab-fact-sub">Teaching Professor · Head, CMU-Q Biological Sciences · PhD, The Ohio State University</span>
-            </div>
-            <div class="lab-fact">
-              <span class="lab-fact-label mono">Focus</span>
-              <span class="lab-fact-value">Intron splicing · minor spliceosome · cancer</span>
-              <span class="lab-fact-sub">Post-transcriptional regulation of gene expression, from bench to RNA-seq</span>
-            </div>
-            <div class="lab-fact">
-              <span class="lab-fact-label mono">Home</span>
-              <span class="lab-fact-value">Carnegie Mellon University in Qatar</span>
-              <span class="lab-fact-sub">Education City, Doha · Office 3070</span>
-            </div>
-            <div class="card-links mono">
-              <a href="https://www.cmu.edu/bio/people/faculty/younis.html" target="_blank" rel="noopener">Lab profile ↗</a>
-              <a href="https://www.qatar.cmu.edu/academics/biological-sciences/" target="_blank" rel="noopener">Biological Sciences ↗</a>
-            </div>
-          </div>
-        </div>
-        <div class="p-orbit lab-orbit" aria-hidden="true"><i class="p-orbit-ring p-orbit-ring-1"></i><i class="p-orbit-ring p-orbit-ring-2"></i><i class="p-orbit-nucleus"></i></div>
-        <span class="p-ruler lab-ruler" aria-hidden="true"></span>
-      </article>
-    </section>
-
-    <!-- ============ PUBLICATIONS & CONFERENCES ============ -->
-    <section class="section" id="publications">
-      <span class="watermark" aria-hidden="true">pubs</span>
-      <div class="section-head reveal">
-        <span class="section-index mono">03 <span class="base-tag" aria-hidden="true">doi:10.xxxx</span></span>
-        <div class="section-head-txt">
-          <p class="section-label mono">Publications &amp; Conferences</p>
-          <h2 class="section-title">Findings I've written down and talked about.</h2>
-        </div>
-      </div>
-
-      <div class="pub-grid">
-        <article class="card reveal">
-          <div class="card-top mono">
-            <span class="card-tag">Publication</span>
-            <span class="card-date">Molecules · 2025</span>
-          </div>
-          <h3 class="card-title sm">Functionalized carbon nanotubes for enhanced cancer diagnosis &amp; imaging</h3>
-          <p class="card-body">
-            A peer-reviewed review of covalent and non-covalent nanotube functionalization for
-            electrochemical biosensors, optical imaging and MRI, co-authored with the Murshid group.
-          </p>
-          <div class="card-links mono">
-            <a href="https://scholar.google.com/citations?user=HV1o0D8AAAAJ&hl=en" target="_blank" rel="noopener">Read on Scholar ↗</a>
-            <a href="https://www.mdpi.com/1420-3049/30/5/970" target="_blank" rel="noopener">Open access ↗</a>
-          </div>
-        </article>
-
-        <article class="card reveal">
-          <div class="card-top mono">
-            <span class="card-tag">Conference talk</span>
-            <span class="card-date">YURC · Feb 2026</span>
-          </div>
-          <h3 class="card-title sm">Analysing differential splicing patterns between BRCA cancer and normal tissues</h3>
-          <p class="card-body">
-            Presented at the Yale Undergraduate Research Conference (YURC), February 2026.
-          </p>
-          <!-- TODO: add the YURC abstract/poster link when you have it -->
-          <div class="card-links mono">
-            <a href="#" rel="noopener">Abstract / poster: add link ↗</a>
-          </div>
-        </article>
-
-        <!-- Empty slot for future talks & publications -->
-        <!-- <article class="card pub-placeholder reveal">
-          <div class="card-top mono">
-            <span class="card-tag">Next slot</span>
-            <span class="card-date">reserved</span>
-          </div>
-          <div class="pub-placeholder-body">
-            <span class="pub-plus" aria-hidden="true">＋</span>
-            <h3 class="card-title sm">The next talk or paper goes here.</h3>
-            <p class="card-body">Future publications and conference talks will land in this slot. Check back soon.</p>
-          </div>
-          <p class="fig-note mono">fig. 06: reserved for the next one</p>
-        </article> --!>
-      </div>
-    </section>
-
-    <!-- ============ HELIX INTERLUDE (simplified with image) ============ -->
-    <section class="helix-interlude" id="helix" aria-label="The code is a spiral">
-      <div class="helix-interlude-bg">
-        <img src="https://images.unsplash.com/photo-1618172193763-c511deb635ca?w=1920&q=80" alt="" loading="lazy" />
-      </div>
-      <div class="helix-pin">
-        <div class="helix-copy">
-          <p class="section-label mono">Fig. 02: the structure</p>
-          <h2 class="helix-title">The code is a <em>spiral</em>.</h2>
-          <p class="helix-sub">Two strands, one message, held together by <strong>A·U</strong> and
-          <strong>G·C</strong> pairs. DNA writes, RNA reads, proteins do the work. My research lives in
-          the middle layer, where one gene becomes many messages.</p>
-          <span class="base-float bf-a">A</span>
-          <span class="base-float bf-u">U</span>
-          <span class="base-float bf-g">G</span>
-          <span class="base-float bf-c">C</span>
-        </div>
-        <div class="helix-stage" aria-hidden="true">
-          <div class="helix-image">
-            <img src="https://images.unsplash.com/photo-1618172193763-c511deb635ca?w=800&q=80" alt="DNA double helix structure" loading="lazy" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ DUAL IMAGE PANEL: Research detail ============ -->
-    <div style="max-width: 1180px; margin: 3rem auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-      <div class="image-panel image-panel-small reveal">
-        <img src="https://images.unsplash.com/photo-1581594294883-5109c202942f?w=800&q=80" alt="Microscopy" loading="lazy" />
-        <span class="image-panel-caption mono">fluorescence imaging</span>
-      </div>
-      <div class="image-panel image-panel-small reveal">
-        <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=800&q=80" alt="Lab work" loading="lazy" />
-        <span class="image-panel-caption mono">wet lab experiments</span>
-      </div>
-    </div>
-
-    <!-- ============ EXPERIENCE ============ -->
-    <section class="section" id="work">
-      <span class="watermark" aria-hidden="true">bench</span>
-
-      <!-- Image panel -->
-      <div class="image-panel image-panel-medium reveal" style="margin-bottom: 3rem;">
-        <img src="https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?w=1200&q=80" alt="Scientific laboratory" loading="lazy" />
-        <span class="image-panel-caption mono">wet lab · CMU-Q campus</span>
-      </div>
-
-      <div class="section-head reveal">
-        <span class="section-index mono">04 <span class="base-tag" aria-hidden="true">3'–UTR</span></span>
-        <div class="section-head-txt">
-          <p class="section-label mono">Experience</p>
-          <h2 class="section-title">Research &amp; work across three countries.</h2>
-        </div>
-      </div>
-
-      <!-- ============ RESEARCH EXPERIENCE ============ -->
-      <div class="experience-subsection reveal">
-        <h3 class="experience-subtitle mono">Research Experience</h3>
-        <ol class="timeline">
-          <li class="tl-item reveal">
+        </a></div></details></section>
+<section id="publications" class="content-section publications"><div class="section-heading"><p>Publications &amp; Presentations</p><h2>Work I have presented</h2></div>
+<div class="record-controls" role="group" aria-label="Show research outputs"><button type="button" data-record-filter="all" aria-pressed="true">View both</button><button type="button" data-record-filter="publication" aria-pressed="false">Publications <span>1</span></button><button type="button" data-record-filter="conference" aria-pressed="false">Conferences <span>2</span></button></div>
+<div class="record-columns">
+<div class="record-column" data-record-column="publication"><div class="column-heading"><h3>Publications</h3><span>01</span></div><article class="research-record"><p class="record-meta">2025 · Peer-reviewed paper</p><h4>Functionalized carbon nanotubes for enhanced cancer diagnosis &amp; imaging</h4><p class="record-venue"><em>Molecules</em> · Co-authored with Dr. Murshid</p><p>A review of nanotube functionalization for electrochemical biosensors, optical imaging and MRI.</p><a class="record-link" href="https://doi.org/10.3390/molecules30112364">Read the paper <span aria-hidden="true">↗</span></a><details class="record-detail"><summary>Full citation</summary><p>Lohani, A. P., Elosta, M., Maksoud, M., &amp; Murshid, N. (2025). Functionalized Carbon Nanotubes: Emerging Nanomaterials for Enhanced Cancer Diagnosis and Imaging. <em>Molecules, 30</em>(11), 2364.</p><p>DOI: <a href="https://doi.org/10.3390/molecules30112364">10.3390/molecules30112364</a></p></details></article><a class="scholar-link" href="https://scholar.google.com/citations?user=HV1o0D8AAAAJ&amp;hl=en">Google Scholar ↗</a></div>
+<div class="record-column" data-record-column="conference"><div class="column-heading"><h3>Conferences</h3><span>02</span></div><article class="research-record"><p class="record-meta">2026 · Accepted</p><h4>Comparative Analysis of Minor-Intron Splicing Across Breast Cancer Cell Lines Reveals Candidate Twintron Events</h4><p class="record-venue">ISCB–Latin America SoIBio SPBBC 2026</p><p class="record-authors">Anish P. Lohani &amp; Ihab Younis</p><details class="record-detail"><summary>Research overview</summary><p>A comparison of minor-intron splicing across breast-cancer cell lines, alongside a computational approach for identifying candidate twintron events in RNA-seq data.</p><a class="record-link" href="https://github.com/anishl135/TwintronDetect">Related project: TwintronDetect ↗</a></details></article><article class="research-record"><p class="record-meta">February 2026 · Conference presentation</p><h4>Analysing differential splicing patterns between BRCA cancer and normal tissues</h4><p class="record-venue">Yale Undergraduate Research Conference</p><details class="record-detail"><summary>Presentation details</summary><p>Presented at the Yale Undergraduate Research Conference in February 2026.</p></details></article></div></div><p class="filter-announcement" aria-live="polite" id="record-status"></p></section>
+<section id="about" class="content-section about-section"><figure><img src="./public/images/anish-lohani.jpg" alt="Anish Lohani" loading="lazy"><figcaption>Anish Lohani <br>Kathmandu → Doha → Pittsburgh</figcaption></figure><div><div class="section-heading"><p>A little about me</p><h2>Curious about biology. <br>Happy building things.</h2></div><p>I grew up in Kathmandu and moved to Doha to study Biological Sciences at Carnegie Mellon University in Qatar. I’m drawn to research that lets me move between an experiment and the code used to understand it.</p><p>That has taken me from protein work and cloning in Pittsburgh to RNA splicing analysis in the Younis Lab. I also enjoy teaching, writing and building useful software for other people.</p><p>I’m interested in research opportunities in computational genomics, especially where computational questions connect back to the lab.</p><div class="education"><div><strong>Carnegie Mellon University in Qatar</strong><span>BS Biological Sciences · 2024–present</span><span>4.0 GPA · Dean’s List</span></div><div><strong>Budhanilkantha School, Nepal</strong><span>Valedictorian · Class of 2023</span></div></div><a class="underlined" href="https://docs.google.com/document/d/15gKohHXqlTC7N-YH6hN5duYEGXGX1iQi8hb42Xzvu74">View my CV ↗</a></div></section>
+<section id="experience" class="content-section"><div class="section-heading"><p>Research experience</p><h2>Where I’ve learned</h2></div><div class="experience-row"><span>2026 · Doha</span><div><h3>Younis Lab, CMU-Q</h3><p>Research Intern → QSIURP Research Fellow → Research Assistant → Exceptional Research Award 2026</p><p>Alternative splicing, breast-cancer RNA-seq and computational tool development. Awarded a QSIURP grant for student-proposed summer research and Exceptional Undergraduate Research 2026 for TwintronDetect.</p></div></div><div class="experience-row"><span>2025 · Pittsburgh</span><div><h3>Henninger Lab, Carnegie Mellon</h3><p>Research Intern · June-August</p><p>Cloned intrinsically disordered regions of RNA-binding proteins using Gibson assembly and tested their effects in luciferase reporter assays.</p></div></div><div class="experience-row"><span>2023 · Kathmandu</span><div><h3>Shikhar Biotech</h3><p>Research Fellow · July–September</p><p>Protein analysis with ELISA, SDS-PAGE and western blotting, alongside culture-media preparation and flow cytometry.</p></div></div><details><summary>Full experience, including teaching and earlier roles</summary><ol class="timeline"><li class="tl-item reveal">
             <div class="tl-meta mono">
               <span class="tl-role">Research Assistant · Younis Lab</span>
               <span class="tl-date">Fall 2026</span>
@@ -723,12 +105,10 @@
               <p class="tl-loc mono">Doha, Qatar</p>
               <ul class="tl-points">
                 <li>Building a confidence matrix for splicing, combining predictions from rMATs, leafcutter, DEXSeq and MAJIQ into a single score per event</li>
-                <li>Training XGBoost models to rank splicing changes and surface the biologically relevant ones for the wet lab</li>
+                <li>Training Bayesian + fHGB models to rank splicing changes and surface the biologically relevant ones for the wet lab</li>
               </ul>
             </div>
-          </li>
-
-          <li class="tl-item reveal">
+          </li><li class="tl-item reveal">
             <div class="tl-meta mono">
               <span class="tl-role">Research Fellow · QSIURP Grantee</span>
               <span class="tl-date">Summer 2026</span>
@@ -742,9 +122,7 @@
                 <li>Goal: computationally predict candidate major intron, minor intron and twintron differences between normal and cancer cell lines</li>
               </ul>
             </div>
-          </li>
-
-          <li class="tl-item reveal">
+          </li><li class="tl-item reveal">
             <div class="tl-meta mono">
               <span class="tl-role">Research Intern · Younis Lab</span>
               <span class="tl-date">Spring 2026</span>
@@ -758,9 +136,7 @@
                 <li>Generated plots from the pipeline output for the lab's splicing comparisons</li>
               </ul>
             </div>
-          </li>
-
-          <li class="tl-item reveal">
+          </li><li class="tl-item reveal">
             <div class="tl-meta mono">
               <span class="tl-role">Research Intern</span>
               <span class="tl-date">Jun to Aug 2025</span>
@@ -774,9 +150,7 @@
                 <li>Tested how IDRs tune GAL4 activity in luciferase reporter assays</li>
               </ul>
             </div>
-          </li>
-
-          <li class="tl-item reveal">
+          </li><li class="tl-item reveal">
             <div class="tl-meta mono">
               <span class="tl-role">Research Fellow</span>
               <span class="tl-date">Jul to Sep 2023</span>
@@ -789,9 +163,7 @@
                 <li>Prepared DMEM culture media; ran flow cytometry on E. coli intracellular proteins</li>
               </ul>
             </div>
-          </li>
-
-          <li class="tl-item reveal">
+          </li><li class="tl-item reveal">
             <div class="tl-meta mono">
               <span class="tl-role">Research Intern</span>
               <span class="tl-date">Jan to May 2018</span>
@@ -804,15 +176,7 @@
                 <li>Supported cell culture, protein purification and patient diagnostics</li>
               </ul>
             </div>
-          </li>
-        </ol>
-      </div>
-
-      <!-- ============ WORK EXPERIENCE ============ -->
-      <div class="experience-subsection reveal">
-        <h3 class="experience-subtitle mono">Work Experience</h3>
-        <ol class="timeline">
-          <li class="tl-item reveal">
+          </li><li class="tl-item reveal">
             <div class="tl-meta mono">
               <span class="tl-role">Course Assistant · 76-101</span>
               <span class="tl-date">Jan to May 2025</span>
@@ -825,9 +189,7 @@
                 <li>Ran writing workshops, graded responses and proctored examinations</li>
               </ul>
             </div>
-          </li>
-
-          <li class="tl-item reveal">
+          </li><li class="tl-item reveal">
             <div class="tl-meta mono">
               <span class="tl-role">Laboratory Support Assistant</span>
               <span class="tl-date">Aug to Dec 2024</span>
@@ -841,258 +203,22 @@
                 <li>Assessed waste toxicity to shape lab disposal policy</li>
               </ul>
             </div>
-          </li>
-        </ol>
-      </div>
-
-      <!-- ============ EXTRACURRICULARS ============ -->
-      <div class="beyond reveal">
-        <p class="section-label mono">Extracurriculars</p>
-        <div class="beyond-grid">
+          </li></ol></details><details><summary>Outside the lab</summary><div class="beyond-grid">
           <p><strong>Leprosy Mission Nepal</strong>, independent researcher running antibiotic-resistance testing and patient-care workshops, 2023 to now.</p>
           <p><strong>Team Knowledge Park</strong>, co-founded an IoT smart-agriculture project on Arduino; multiple hackathon and science-fair wins.</p>
           <p><strong>Science, Technology &amp; Robotics Club</strong>, vice president; ran olympiad training and national tech fests.</p>
           <p><strong>Autism Care Nepal</strong>, volunteer tutor in literacy and communication, 2021 to 2022.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ IMAGE PANEL: Before Gel ============ -->
-    <div class="image-panel image-panel-medium reveal" style="max-width: 1180px; margin: 0 auto;">
-      <img src="https://images.unsplash.com/photo-1581594294883-5109c202942f?w=1200&q=80" alt="Microscopy cells" loading="lazy" />        <span class="image-panel-caption mono">microscopy · cellular structures</span>
-    </div>
-
-    <!-- ============ GEL DIVIDER ============ -->
-    <div class="gel" aria-hidden="true">
-      <div class="gel-lane"><i style="top:22%;height:12%"></i><i style="top:48%;height:16%"></i></div>
-      <div class="gel-lane"><i style="top:14%;height:8%"></i></div>
-      <div class="gel-lane"><i style="top:30%;height:10%"></i><i style="top:62%;height:18%"></i></div>
-      <div class="gel-lane"><i style="top:20%;height:14%"></i></div>
-      <div class="gel-lane"><i style="top:38%;height:22%"></i><i style="top:72%;height:9%"></i></div>
-      <div class="gel-lane"><i style="top:16%;height:11%"></i></div>
-      <div class="gel-lane"><i style="top:26%;height:8%"></i><i style="top:56%;height:15%"></i></div>
-      <div class="gel-lane"><i style="top:34%;height:19%"></i></div>
-      <div class="gel-lane"><i style="top:24%;height:12%"></i><i style="top:66%;height:10%"></i></div>
-    </div>
-
-    <!-- ============ PROJECTS ============ -->
-    <section class="section" id="projects">
-      <span class="watermark" aria-hidden="true">code</span>
-      <div class="section-head reveal">
-        <span class="section-index mono">05 <span class="base-tag" aria-hidden="true">A·U · G·C</span></span>
-        <div class="section-head-txt">
-          <p class="section-label mono">Projects</p>
-          <h2 class="section-title">Small tools with real bench value.</h2>
-        </div>
-      </div>
-
-      <div class="projects-grid">
-        <a class="p-card reveal" href="https://github.com/anishl135/TwintronDetect" target="_blank" rel="noopener">
-          <div class="p-card-top mono">
-            <span class="p-index">P-01</span>
-            <span class="p-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h3 class="p-title">Twintron Detect</h3>
-          <p class="p-desc">Scans RNA-seq splicing calls for twintrons, introns-within-introns, flagging candidate major intron, minor intron and twintron events across conditions.</p>
-          <div class="tag-list mono">
-            <span>Python</span><span>RNA splicing</span><span>Genomics</span>
-          </div>
-        </a>
-
-        <a class="p-card reveal" href="https://anishl135.com.np/younis_lab/" target="_blank" rel="noopener">
-          <div class="p-card-top mono">
-            <span class="p-index">P-02</span>
-            <span class="p-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h3 class="p-title">Younis Lab Website</h3>
-          <p class="p-desc">A website I built for the Younis Lab at CMU-Q, research overview, people and publications, designed to make the lab's science easy to browse.</p>
-          <div class="tag-list mono">
-            <span>Web</span><span>HTML/CSS</span><span>Lab tools</span>
-          </div>
-        </a>
-
-        <a class="p-card reveal" href="https://github.com/anishl135" target="_blank" rel="noopener">
-          <div class="p-card-top mono">
-            <span class="p-index">P-03</span>
-            <span class="p-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h3 class="p-title">Interactive Biochemical Pathway Creator</h3>
-          <p class="p-desc">Draw, connect and simulate metabolic pathways in the browser, built for teaching metabolism without the static textbook diagram.</p>
-          <div class="tag-list mono">
-            <span>Web</span><span>Python</span><span>Graphs</span>
-          </div>
-        </a>
-
-        <a class="p-card reveal" href="https://github.com/anishl135" target="_blank" rel="noopener">
-          <div class="p-card-top mono">
-            <span class="p-index">P-04</span>
-            <span class="p-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h3 class="p-title">DNA Sequence Processor</h3>
-          <p class="p-desc">GC content, transcription, translation and open-reading-frame scanning from a single FASTA, the Swiss Army knife of sequence files.</p>
-          <div class="tag-list mono">
-            <span>Python</span><span>Bioinformatics</span><span>CLI</span>
-          </div>
-        </a>
-
-        <a class="p-card reveal" href="https://github.com/anishl135" target="_blank" rel="noopener">
-          <div class="p-card-top mono">
-            <span class="p-index">P-05</span>
-            <span class="p-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h3 class="p-title">Biochem Data Plotter</h3>
-          <p class="p-desc">A plotting toolkit for enzyme kinetics and spectrophotometry data, transform, fit and publish figures without leaving the terminal.</p>
-          <div class="tag-list mono">
-            <span>Python</span><span>matplotlib</span><span>Data viz</span>
-          </div>
-        </a>
-
-        <a class="p-card reveal" href="https://github.com/anishl135" target="_blank" rel="noopener">
-          <div class="p-card-top mono">
-            <span class="p-index">P-06</span>
-            <span class="p-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h3 class="p-title">Image → ASCII Art</h3>
-          <p class="p-desc">Downsamples photographs into terminal-ready ASCII with adjustable dithering. The fastest way to make your labmates laugh.</p>
-          <div class="tag-list mono">
-            <span>Python</span><span>Image processing</span>
-          </div>
-        </a>
-
-        <a class="p-card reveal" href="https://github.com/anishl135" target="_blank" rel="noopener">
-          <div class="p-card-top mono">
-            <span class="p-index">P-07</span>
-            <span class="p-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h3 class="p-title">Smart Roomba</h3>
-          <p class="p-desc">A line-following, obstacle-avoiding robot that maps a room as it moves, my first love affair with sensors and control loops.</p>
-          <div class="tag-list mono">
-            <span>Arduino</span><span>C++</span><span>IoT</span>
-          </div>
-        </a>
-
-        <a class="p-card reveal" href="https://github.com/anishl135" target="_blank" rel="noopener">
-          <div class="p-card-top mono">
-            <span class="p-index">P-08</span>
-            <span class="p-arrow" aria-hidden="true">↗</span>
-          </div>
-          <h3 class="p-title">Chemistry toolbelt</h3>
-          <p class="p-desc">Molar-mass from formula, pH from concentration, a growing set of chemistry utilities that keep finding their way into my notebooks.</p>
-          <div class="tag-list mono">
-            <span>Python</span><span>Chemistry</span>
-          </div>
-        </a>
-      </div>
-
-      <p class="projects-foot mono reveal"><a href="https://github.com/anishl135" target="_blank" rel="noopener">github.com/anishl135, more in the archive ↗</a></p>
-    </section>
-
-    <!-- ============ IMAGE BREAK: Projects → Toolbox ============ -->
-    <div class="image-break" aria-hidden="true">
-      <img src="https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?w=1920&q=80" alt="" loading="lazy" />
-      <div class="image-break-overlay">
-        <span class="image-break-text">"The bench and the terminal, two sides of the same coin."</span>
-      </div>
-    </div>
-
-    <!-- ============ TOOLBOX ============ -->
-    <section class="section" id="toolbox">
-      <span class="watermark" aria-hidden="true">tools</span>
-      <div class="section-head reveal">
-        <span class="section-index mono">06 <span class="base-tag" aria-hidden="true">G·C pairing</span></span>
-        <div class="section-head-txt">
-          <p class="section-label mono">Skills</p>
-          <h2 class="section-title">Comfortable at the bench and the terminal.</h2>
-        </div>
-      </div>
-
-      <div class="toolbox-grid">
-        <div class="tool-group reveal">
-          <h3 class="tool-group-title mono">Computation</h3>
-          <ul class="tool-pills">
+        </div></details></section>
+<section id="toolbox" class="content-section methods-section"><div class="methods-intro"><p class="section-kicker">Methods &amp; technical skills</p><h2>How I do the work</h2><p>From sequence data to experiments at the bench. Open a category to see the tools and methods I use.</p></div><div class="method-directory"><details class="method-entry" open><summary><span class="method-order">01</span><span class="method-title">Programming & data analysis</span><span class="method-indicator" aria-hidden="true">+</span></summary><div class="method-body"><p class="method-intro">Building and maintaining reproducible analysis workflows.</p><ul class="method-list">
             <li>Python</li><li>NumPy / pandas</li><li>matplotlib</li><li>R</li><li>ggplot2</li>
             <li>Java</li><li>JavaScript</li><li>MySQL</li><li>Git</li>
-          </ul>
-        </div>
-        <div class="tool-group reveal">
-          <h3 class="tool-group-title mono">Wet lab</h3>
-          <ul class="tool-pills">
+          <li>Linux / Bash</li><li>HPC cluster use</li></ul><p class="method-context">Applied in RNA-seq processing, comparison of splicing-tool outputs and research visualisation.</p></div></details><details class="method-entry" ><summary><span class="method-order">02</span><span class="method-title">Molecular & cellular methods</span><span class="method-indicator" aria-hidden="true">+</span></summary><div class="method-body"><p class="method-intro">Preparing samples, building constructs and testing them at the bench.</p><ul class="method-list">
             <li>ELISA</li><li>SDS-PAGE</li><li>Western blot</li><li>Flow cytometry</li>
             <li>Cell culture</li><li>Gibson cloning</li><li>Immunofluorescence</li><li>Protein purification</li>
-          </ul>
-        </div>
-        <div class="tool-group reveal">
-          <h3 class="tool-group-title mono">Analysis &amp; structure</h3>
-          <ul class="tool-pills">
+          <li>PCR</li><li>HPLC</li></ul><p class="method-context">Experience from the Younis Lab, Henninger Lab and Shikhar Biotech.</p></div></details><details class="method-entry" ><summary><span class="method-order">03</span><span class="method-title">Bioinformatics & structural analysis</span><span class="method-indicator" aria-hidden="true">+</span></summary><div class="method-body"><p class="method-intro">Interpreting splicing events, expression data and molecular structure.</p><ul class="method-list">
             <li>PyMOL</li><li>AlphaFold</li><li>leafcutter</li><li>DEXSeq</li><li>MAJIQ</li>
             <li>rMATs</li><li>CrystalMaker</li><li>LaTeX</li>
-          </ul>
-        </div>
-        <div class="tool-group reveal">
-          <h3 class="tool-group-title mono">Hardware</h3>
-          <ul class="tool-pills">
+          <li>DESeq2</li><li>Biopython</li><li>UCSC Genome Browser</li><li>Sashimi plots</li></ul><p class="method-context">Tools for moving from sequencing evidence to biologically interpretable candidates.</p></div></details><details class="method-entry" ><summary><span class="method-order">04</span><span class="method-title">Hardware & prototyping</span><span class="method-indicator" aria-hidden="true">+</span></summary><div class="method-body"><p class="method-intro">Building small systems that connect software to physical experiments.</p><ul class="method-list">
             <li>Arduino</li><li>Sensor networks</li><li>Serial protocols</li><li>IoT prototyping</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ IMAGE PANEL: After Experience ============ -->
-    <div class="image-panel image-panel-medium reveal" style="max-width: 1180px; margin: 3rem auto;">
-      <img src="https://www.qatar.cmu.edu/wp-content/uploads/2025/06/2023-Spring-Architectural-Photoshoot_DSF2471-1300x650-1.jpg" alt="CMU Qatar campus" loading="lazy" />        <span class="image-panel-caption mono">Education City · CMU-Q campus</span>
-    </div>
-
-    <!-- ============ GEL DIVIDER ============ -->
-    <div class="gel" aria-hidden="true">
-      <div class="gel-lane"><i style="top:30%;height:15%"></i><i style="top:58%;height:8%"></i></div>
-      <div class="gel-lane"><i style="top:18%;height:9%"></i></div>
-      <div class="gel-lane"><i style="top:26%;height:12%"></i><i style="top:64%;height:16%"></i></div>
-      <div class="gel-lane"><i style="top:40%;height:20%"></i></div>
-      <div class="gel-lane"><i style="top:22%;height:10%"></i><i style="top:70%;height:12%"></i></div>
-      <div class="gel-lane"><i style="top:14%;height:7%"></i></div>
-      <div class="gel-lane"><i style="top:28%;height:18%"></i><i style="top:60%;height:9%"></i></div>
-      <div class="gel-lane"><i style="top:36%;height:11%"></i></div>
-      <div class="gel-lane"><i style="top:20%;height:13%"></i><i style="top:52%;height:14%"></i></div>
-    </div>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact">
-      <span class="watermark watermark-right" aria-hidden="true">talk</span>
-
-      <!-- Image panel before contact -->
-      <div class="image-panel image-panel-small reveal" style="margin-bottom: 3rem;">
-        <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=1200&q=80" alt="Abstract science" loading="lazy" />
-        <span class="image-panel-caption mono">let's collaborate</span>
-      </div>
-
-      <p class="section-label mono reveal">Contact <span class="base-tag" aria-hidden="true">A–U pairing</span></p>
-      <h2 class="contact-title reveal">Have a hypothesis?<br /><em class="em-line">Let's test it.</em></h2>
-      <p class="contact-sub reveal">Collaborations, research roles, or just a good paper to trade, my inbox is open.</p>
-
-      <div class="contact-actions reveal">
-        <a class="btn btn-big btn-magnetic" href="mailto:lohanianish4135@gmail.com">
-          <span class="btn-label">lohanianish4135@gmail.com</span>
-          <span class="btn-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-
-      <div class="contact-links mono reveal">
-        <a href="https://docs.google.com/document/d/15gKohHXqlTC7N-YH6hN5duYEGXGX1iQi8hb42Xzvu74" target="_blank" rel="noopener">Resume ↗</a>
-        <a href="https://github.com/anishl135" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="https://scholar.google.com/citations?user=HV1o0D8AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
-        <a href="https://www.anishlohani.com.np" target="_blank" rel="noopener">Old site ↗</a>
-      </div>
-    </section>
-  </main>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p class="mono">© <span id="year">2026</span> Anish Lohani, built by hand in Doha, no templates harmed.</p>
-      <p class="mono">Set in Instrument Serif &amp; Space Grotesk.</p>
-      <a class="back-top mono" href="#top">Back to top ↑</a>
-    </div>
-  </footer>
-
-</body>
-</html>
+          </ul><p class="method-context">Used in robotics and smart-agriculture projects.</p></div></details></div></section>
+<section id="contact" class="content-section contact"><div><p>Thanks for stopping by.</p><h2>Let’s talk science.</h2><p>If you’re working on RNA biology or computational genomics, I’d be glad to hear from you.</p></div><div class="contact-details"><a href="mailto:lohanianish4135@gmail.com">lohanianish4135@gmail.com ↗</a><a href="https://docs.google.com/document/d/15gKohHXqlTC7N-YH6hN5duYEGXGX1iQi8hb42Xzvu74">Curriculum vitae ↗</a><a href="https://github.com/anishl135">GitHub ↗</a><a href="https://scholar.google.com/citations?user=HV1o0D8AAAAJ&hl=en">Google Scholar ↗</a></div></section></main><footer><span>© <span id="year">2026</span> Anish Lohani</span><span>Biological Sciences · CMU-Q</span><a href="#step-0">Back to top ↑</a></footer></body></html>

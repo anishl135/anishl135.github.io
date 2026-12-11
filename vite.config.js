@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, mkdirSync, cpSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
@@ -21,6 +21,8 @@ function copyStaticAssets() {
       copyFileSync(resolve(root, 'src/main.js'), resolve(outDir, 'main.js'));
       copyFileSync(resolve(root, 'src/style.css'), resolve(outDir, 'style.css'));
       copyFileSync(resolve(root, 'src/blog.js'), resolve(outDir, 'blog.js'));
+      cpSync(resolve(root, 'projects'), resolve(root, 'dist/projects'), { recursive: true });
+      copyFileSync(resolve(root, 'CNAME'), resolve(root, 'dist/CNAME'));
     },
   };
 }

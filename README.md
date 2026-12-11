@@ -1,5 +1,42 @@
 # Anish Lohani — portfolio
 
+## Scroll-driven research portfolio · December 2026
+
+The main page now uses five scroll-linked illustrated chapters: cell, nucleus,
+alternative splicing, computational workflow, and bench/computer work. Native
+scrolling drives a sticky SVG scene; there is no scroll interception or animation
+library. Reduced-motion users get a static illustration and a normal reading layout.
+
+Hanken Grotesk is self-hosted. The opening identifies Anish directly. The main
+sections prioritise research, publications, biography, education and experience.
+Other projects, the complete role history, activities and skills are expandable.
+Stock-photo interludes, decorative statistics, periodic-table tiles and the empty
+blog promotion were removed from the main page. All downloaded images and earlier
+source versions remain preserved. `archive/notebook-version.html` is the prior draft.
+
+Run `node check-content.mjs` to verify retained entries, local files and anchors.
+Build with `npm run build`. Preview from the workspace server at
+`http://127.0.0.1:4173/publish-repo/dist/index.html` after building.
+
+### Previous draft notes
+
+The current design uses warm paper, sage green, original SVG RNA artwork, and native
+JavaScript. The opening diagram compares pre-mRNA, exon inclusion, and exon skipping.
+No animation CDN is required. Both desktop and mobile layouts include keyboard
+navigation and respect reduced-motion settings.
+
+All portfolio entries and 12 images from the prior source were retained. Images are
+saved in `public/images`; `image-manifest.json` records their original URLs. The
+original page, stylesheet and interactions are preserved in `archive/`.
+Run `node check-content.mjs` to check preservation and `npm run build` for deployment.
+The production build includes the blog, existing project reports, iGEM prototype,
+local images, fonts and domain file. No deployment has been performed.
+
+The blog feed remains unconfigured, and the YURC poster link was a placeholder in
+the original source. Dates and biographical claims were preserved as supplied.
+
+The documentation below describes the previous design and blog setup.
+
 A hand-built editorial portfolio for Anish Lohani: Biological Sciences student at
 Carnegie Mellon University in Qatar, splicing researcher, and builder of bench-ware.
 

@@ -1,0 +1,62 @@
+[
+  {
+    "source": "https://www.anishlohani.com.np/assets/img/me.jpg",
+    "path": "images/anish-lohani.jpg",
+    "status": "saved"
+  },
+  {
+    "source": "https://images.unsplash.com/photo-1552072092-7f9b8d63efcb?w=1920&q=80",
+    "path": "images/portfolio-01.jpg",
+    "status": "saved"
+  },
+  {
+    "source": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80",
+    "path": "images/portfolio-02.jpg",
+    "status": "saved"
+  },
+  {
+    "source": "https://images.unsplash.com/photo-1618172193763-c511deb635ca?w=1920&q=80",
+    "path": "images/portfolio-03.jpg",
+    "status": "saved"
+  },
+  {
+    "source": "https://images.unsplash.com/photo-1618172193763-c511deb635ca?w=800&q=80",
+    "path": "images/portfolio-04.jpg",
+    "status": "saved"
+  },
+  {
+    "source": "https://images.unsplash.com/photo-1581594294883-5109c202942f?w=800&q=80",
+    "path": "images/portfolio-05.jpg",
+    "status": "saved"
+  },
+  {
+    "source": "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=800&q=80",
+    "path": "images/portfolio-06.jpg",
+    "status": "saved"
+  },
+  {
+    "source": "https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?w=1200&q=80",
+    "path": "images/portfolio-07.jpg",
+    "status": "saved"
+  },
+  {
+    "source": "https://images.unsplash.com/photo-1581594294883-5109c202942f?w=1200&q=80",
+    "path": "images/portfolio-08.jpg",
+    "status": "saved"
+  },
+  {
+    "source": "https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?w=1920&q=80",
+    "path": "images/portfolio-09.jpg",
+    "status": "saved"
+  },
+  {
+    "source": "https://www.qatar.cmu.edu/wp-content/uploads/2025/06/2023-Spring-Architectural-Photoshoot_DSF2471-1300x650-1.jpg",
+    "path": "images/portfolio-10.jpg",
+    "status": "saved"
+  },
+  {
+    "source": "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=1200&q=80",
+    "path": "images/portfolio-11.jpg",
+    "status": "saved"
+  }
+]
